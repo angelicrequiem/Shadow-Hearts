@@ -16,7 +16,7 @@ namespace ShadowHeartsTools
 {
     public class LauncherWindow : Window
     {
-        private const string CurrentVersion = "1.1.0";
+        private const string CurrentVersion = "1.2.0";
         private const string ReleasesApiUrl = "https://api.github.com/repos/angelicrequiem/Shadow-Hearts/releases/latest";
         private const string ReleasesPageUrl = "https://github.com/angelicrequiem/Shadow-Hearts/releases";
 
