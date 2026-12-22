@@ -333,7 +333,30 @@ namespace ShadowHeartsTools
                         }
                     }
 
-                    Dispatcher.Invoke(() => _progress.Value = 70);
+                    Dispatcher.Invoke(() => _progress.Value = 45);
+
+                    if (doTex)
+                    {
+                        ExtractReleaseZip("ShadowHearts-HD-Textures-UI2D.zip", sh1Dir, "HD Textures (UI 2D)");
+                        ExtractReleaseZip("ShadowHearts-HD-Textures-World3D.zip", sh1Dir, "HD Textures (World 3D)");
+                    }
+
+                    Dispatcher.Invoke(() => _progress.Value = 62);
+
+                    if (doBg)
+                    {
+                        ExtractReleaseZip("ShadowHearts-HD-Backgrounds-2x.zip", sh1Dir, "Seamless 2x Field Backgrounds");
+                    }
+
+                    Dispatcher.Invoke(() => _progress.Value = 75);
+
+                    if (doFmv)
+                    {
+                        ExtractReleaseZip("ShadowHearts-HD-FMVs-Part1.zip", sh1Dir, "2x HD FMVs (Part 1)");
+                        ExtractReleaseZip("ShadowHearts-HD-FMVs-Part2.zip", sh1Dir, "2x HD FMVs (Part 2)");
+                    }
+
+                    Dispatcher.Invoke(() => _progress.Value = 85);
 
                     var lines = File.Exists(keysIni) ? File.ReadAllLines(keysIni).ToList() : new List<string>();
                     UpdateIniToken(lines, "active_mods", "voices", doVoices);
@@ -387,6 +410,24 @@ namespace ShadowHeartsTools
                     Dispatcher.Invoke(() => _btnInstall.IsEnabled = true);
                 }
             });
+        }
+
+        private void ExtractReleaseZip(string zipName, string targetRoot, string label)
+        {
+            string zipPath = ResolveOrDownload(zipName);
+            if (string.IsNullOrEmpty(zipPath)) return;
+            Log("[..] Extracting " + label + "...");
+            using (var zip = ZipFile.OpenRead(zipPath))
+            {
+                foreach (var entry in zip.Entries)
+                {
+                    if (string.IsNullOrEmpty(entry.Name)) continue;
+                    string outPath = Path.Combine(targetRoot, entry.FullName.Replace('/', Path.DirectorySeparatorChar));
+                    Directory.CreateDirectory(Path.GetDirectoryName(outPath));
+                    entry.ExtractToFile(outPath, true);
+                }
+            }
+            Log("[OK] Installed " + label + ".");
         }
 
         private string ResolveOrDownload(string fileName)

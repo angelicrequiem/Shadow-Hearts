@@ -51,7 +51,7 @@ namespace ShadowHeartsTools
         {
             Title = "Shadow Hearts (2001) — Launcher";
             Width = 820;
-            Height = 560;
+            Height = 610;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             ResizeMode = ResizeMode.CanMinimize;
             Background = BrushFrom("#121014");
@@ -115,7 +115,7 @@ namespace ShadowHeartsTools
             root.Children.Add(header);
 
             // Body
-            var body = new StackPanel { Margin = new Thickness(24, 16, 24, 12) };
+            var body = new StackPanel { Margin = new Thickness(24, 12, 24, 10) };
 
             // Install path row
             body.Children.Add(new TextBlock
