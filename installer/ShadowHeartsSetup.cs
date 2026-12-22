@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Net;
 using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
@@ -15,10 +16,13 @@ namespace ShadowHeartsTools
 {
     public class SetupWindow : Window
     {
-        private readonly string _defaultNocturneDir = @"C:\Recomp Library\shadow-hearts-nocturne";
+        private const string ReleaseBaseUrl = "https://github.com/angelicrequiem/Shadow-Hearts/releases/latest/download/";
+        private readonly string _defaultInstallDir = @"C:\Games\Shadow Hearts";
         private readonly string _voicePackRoot = @"C:\Users\angel\.gemini\antigravity\scratch\shadow-hearts-voice-pack";
 
         private TextBox _dirBox;
+        private TextBox _isoBox;
+        private CheckBox _chkCore;
         private CheckBox _chkVoices;
         private CheckBox _chkHdTex;
         private CheckBox _chkHdBg;
@@ -31,9 +35,9 @@ namespace ShadowHeartsTools
 
         public SetupWindow()
         {
-            Title = "Shadow Hearts (2001) — Mod & HD Pack Installer";
+            Title = "Shadow Hearts (2001) — Standalone Installer";
             Width = 820;
-            Height = 560;
+            Height = 600;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             ResizeMode = ResizeMode.CanMinimize;
             Background = BrushFrom("#121014");
@@ -62,9 +66,9 @@ namespace ShadowHeartsTools
             var root = new Grid();
             Grid.SetColumn(root, 1);
             shell.Children.Add(root);
-            root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(100) });
+            root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(96) });
             root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
-            root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(66) });
+            root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(64) });
 
             var header = new Border
             {
@@ -86,8 +90,8 @@ namespace ShadowHeartsTools
             });
             hStack.Children.Add(new TextBlock
             {
-                Text = "Installs & configures AI Voices, HD Textures, HD Field Backgrounds & HD FMVs",
-                FontSize = 12,
+                Text = "Standalone installer — bundles Core engine, AI Voices & HD Packs (bring your own PS2 ISO)",
+                FontSize = 11.5,
                 Foreground = BrushFrom("#B5A798"),
                 Margin = new Thickness(0, 4, 0, 0)
             });
@@ -95,49 +99,36 @@ namespace ShadowHeartsTools
             Grid.SetRow(header, 0);
             root.Children.Add(header);
 
-            var body = new StackPanel { Margin = new Thickness(24, 16, 24, 12) };
-            body.Children.Add(new TextBlock
-            {
-                Text = "Target Shadow Hearts: Nocturne Folder",
-                FontSize = 11,
-                Foreground = BrushFrom("#B5A798"),
-                Margin = new Thickness(0, 0, 0, 4)
-            });
+            var body = new StackPanel { Margin = new Thickness(24, 12, 24, 10) };
 
-            var dirRow = new Grid { Margin = new Thickness(0, 0, 0, 14) };
-            dirRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
-            dirRow.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(86) });
-            _dirBox = new TextBox
-            {
-                Text = _defaultNocturneDir,
-                Background = BrushFrom("#1E1A22"),
-                Foreground = BrushFrom("#EAE3D2"),
-                BorderBrush = BrushFrom("#453B44"),
-                Padding = new Thickness(8, 5, 8, 5),
-                FontSize = 12
-            };
-            var btnBrowse = MakeSecondaryButton("Browse...");
-            btnBrowse.Margin = new Thickness(8, 0, 0, 0);
-            btnBrowse.Click += (s, e) =>
+            // Install Dir
+            body.Children.Add(MakeFieldLabel("Install Folder (standalone, no separate Nocturne required)"));
+            var dirRow = MakeBrowseRow(out _dirBox, _defaultInstallDir, () =>
             {
                 var dlg = new Microsoft.Win32.OpenFileDialog
                 {
-                    Title = "Select nfg_ps2.exe inside Shadow Hearts Nocturne",
-                    Filter = "Nocturne Executable (nfg_ps2.exe)|nfg_ps2.exe|All Files (*.*)|*.*"
+                    Title = "Select a file inside your desired install folder",
+                    CheckFileExists = false,
+                    FileName = "SelectFolder"
                 };
                 if (dlg.ShowDialog() == true)
-                {
-                    var p = Path.GetDirectoryName(dlg.FileName);
-                    if (string.Equals(Path.GetFileName(p), "engine", StringComparison.OrdinalIgnoreCase))
-                        p = Path.GetDirectoryName(p);
-                    _dirBox.Text = p ?? _defaultNocturneDir;
-                }
-            };
-            Grid.SetColumn(_dirBox, 0);
-            Grid.SetColumn(btnBrowse, 1);
-            dirRow.Children.Add(_dirBox);
-            dirRow.Children.Add(btnBrowse);
+                    _dirBox.Text = Path.GetDirectoryName(dlg.FileName) ?? _defaultInstallDir;
+            });
             body.Children.Add(dirRow);
+
+            // Optional PS2 ISO
+            body.Children.Add(MakeFieldLabel("Shadow Hearts (USA) PS2 ISO / Disc Image (required for first-time setup)"));
+            var isoRow = MakeBrowseRow(out _isoBox, "", () =>
+            {
+                var dlg = new Microsoft.Win32.OpenFileDialog
+                {
+                    Title = "Select Shadow Hearts (USA) PS2 ISO / CHD",
+                    Filter = "PS2 Disc Images (*.iso;*.chd;*.bin)|*.iso;*.chd;*.bin|All Files (*.*)|*.*"
+                };
+                if (dlg.ShowDialog() == true)
+                    _isoBox.Text = dlg.FileName;
+            });
+            body.Children.Add(isoRow);
 
             var card = new Border
             {
@@ -145,8 +136,8 @@ namespace ShadowHeartsTools
                 BorderBrush = BrushFrom("#3B303A"),
                 BorderThickness = new Thickness(1),
                 CornerRadius = new CornerRadius(6),
-                Padding = new Thickness(16, 12, 16, 12),
-                Margin = new Thickness(0, 0, 0, 12)
+                Padding = new Thickness(16, 10, 16, 10),
+                Margin = new Thickness(0, 2, 0, 10)
             };
             var cStack = new StackPanel();
             cStack.Children.Add(new TextBlock
@@ -155,13 +146,15 @@ namespace ShadowHeartsTools
                 FontSize = 11,
                 FontWeight = FontWeights.SemiBold,
                 Foreground = BrushFrom("#E6C57A"),
-                Margin = new Thickness(0, 0, 0, 8)
+                Margin = new Thickness(0, 0, 0, 6)
             });
+            _chkCore = MakeCheck("Core Runtime Engine (ShadowHearts-Core.zip — no Nocturne needed)", true);
             _chkVoices = MakeCheck("AI Voice Pack (v1.1 Custom Main Cast + 80 NPCs)", true);
             _chkHdTex = MakeCheck("Enable HD Textures (SH1_HD_Pack)", true);
             _chkHdBg = MakeCheck("Enable Seamless 2x Field Backgrounds (SH1_HD_BG)", true);
             _chkHdFmv = MakeCheck("Enable 2x HD FMV Cutscenes (SH1_HD_FMV)", true);
-            _chkDesktopShortcut = MakeCheck("Create Desktop shortcut for Shadow Hearts Launcher", true);
+            _chkDesktopShortcut = MakeCheck("Copy Launcher to install folder & create Desktop shortcut", true);
+            cStack.Children.Add(_chkCore);
             cStack.Children.Add(_chkVoices);
             cStack.Children.Add(_chkHdTex);
             cStack.Children.Add(_chkHdBg);
@@ -185,7 +178,7 @@ namespace ShadowHeartsTools
 
             _logBox = new TextBox
             {
-                Height = 128,
+                Height = 118,
                 IsReadOnly = true,
                 TextWrapping = TextWrapping.Wrap,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
@@ -213,11 +206,11 @@ namespace ShadowHeartsTools
             fGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(140) });
             fGrid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(140) });
 
-            _btnLaunch = MakeSecondaryButton("Launch Game");
+            _btnLaunch = MakeSecondaryButton("Open Launcher");
             _btnLaunch.IsEnabled = false;
             _btnLaunch.Margin = new Thickness(0, 0, 10, 0);
             _btnLaunch.Height = 38;
-            _btnLaunch.Click += (s, e) => LaunchLauncher();
+            _btnLaunch.Click += (s, e) => LaunchLauncher((_dirBox.Text ?? "").Trim());
 
             _btnInstall = new Button
             {
@@ -241,7 +234,7 @@ namespace ShadowHeartsTools
             root.Children.Add(footer);
 
             Content = shell;
-            Log("Ready. Select components and click INSTALL.");
+            Log("Ready. Installs standalone to C:\\Games\\Shadow Hearts (or any folder you pick).");
         }
 
         private void Log(string msg)
@@ -255,20 +248,16 @@ namespace ShadowHeartsTools
 
         private async Task RunInstallAsync()
         {
-            string nocturneDir = (_dirBox.Text ?? "").Trim();
-            string sh1Dir = Path.Combine(nocturneDir, "games", "sh1");
+            string installDir = (_dirBox.Text ?? "").Trim();
+            string isoPath = (_isoBox.Text ?? "").Trim();
+            string sh1Dir = Path.Combine(installDir, "games", "sh1");
             string keysIni = Path.Combine(sh1Dir, "keys.ini");
+            bool doCore = _chkCore.IsChecked == true;
             bool doVoices = _chkVoices.IsChecked == true;
             bool doTex = _chkHdTex.IsChecked == true;
             bool doBg = _chkHdBg.IsChecked == true;
             bool doFmv = _chkHdFmv.IsChecked == true;
             bool doShortcut = _chkDesktopShortcut.IsChecked == true;
-
-            if (!Directory.Exists(sh1Dir))
-            {
-                MessageBox.Show("Shadow Hearts folder not found:\n" + sh1Dir, "Install Error", MessageBoxButton.OK, MessageBoxImage.Error);
-                return;
-            }
 
             _btnInstall.IsEnabled = false;
             _progress.Value = 5;
@@ -277,81 +266,109 @@ namespace ShadowHeartsTools
             {
                 try
                 {
-                    if (doVoices)
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                    Directory.CreateDirectory(installDir);
+                    Directory.CreateDirectory(sh1Dir);
+
+                    if (doCore)
                     {
-                        string voicesDst = Path.Combine(sh1Dir, "mods", "voices");
-                        string zipPath = Path.Combine(_voicePackRoot, "dist", "Shadow-Hearts-SH1-AI-Voice-Mod-v1.1-CustomMainCast.zip");
-                        if (Directory.Exists(voicesDst) && Directory.GetFiles(voicesDst, "*.mp3", SearchOption.AllDirectories).Length >= 5000)
+                        string coreZip = ResolveOrDownload("ShadowHearts-Core.zip");
+                        if (!string.IsNullOrEmpty(coreZip))
                         {
-                            Log("[OK] AI Voice Pack already installed at " + voicesDst);
-                        }
-                        else if (File.Exists(zipPath))
-                        {
-                            Log("[..] Extracting AI Voice Pack from zip...");
-                            Directory.CreateDirectory(voicesDst);
-                            using (var zip = ZipFile.OpenRead(zipPath))
+                            Log("[..] Extracting Core runtime engine...");
+                            using (var zip = ZipFile.OpenRead(coreZip))
                             {
                                 foreach (var entry in zip.Entries)
                                 {
                                     if (string.IsNullOrEmpty(entry.Name)) continue;
-                                    string fullName = entry.FullName.Replace('\\', '/');
-                                    int idx = fullName.IndexOf("mods/voices/", StringComparison.OrdinalIgnoreCase);
-                                    if (idx >= 0)
-                                    {
-                                        string rel = fullName.Substring(idx + "mods/voices/".Length);
-                                        string outPath = Path.Combine(voicesDst, rel.Replace('/', Path.DirectorySeparatorChar));
-                                        Directory.CreateDirectory(Path.GetDirectoryName(outPath));
-                                        entry.ExtractToFile(outPath, true);
-                                    }
+                                    string outPath = Path.Combine(installDir, entry.FullName.Replace('/', Path.DirectorySeparatorChar));
+                                    Directory.CreateDirectory(Path.GetDirectoryName(outPath));
+                                    entry.ExtractToFile(outPath, true);
                                 }
                             }
-                            Log("[OK] AI Voice Pack extracted.");
+                            Log("[OK] Core runtime installed to " + Path.Combine(installDir, "engine"));
+                        }
+                    }
+
+                    Dispatcher.Invoke(() => _progress.Value = 30);
+
+                    if (!string.IsNullOrEmpty(isoPath) && File.Exists(isoPath))
+                    {
+                        Log("[OK] Registered PS2 disc image: " + isoPath);
+                        File.WriteAllText(Path.Combine(sh1Dir, "iso_path.txt"), isoPath);
+                    }
+
+                    if (doVoices)
+                    {
+                        string voicesDst = Path.Combine(sh1Dir, "mods", "voices");
+                        if (Directory.Exists(voicesDst) && Directory.GetFiles(voicesDst, "*.mp3", SearchOption.AllDirectories).Length >= 5000)
+                        {
+                            Log("[OK] AI Voice Pack already installed at " + voicesDst);
                         }
                         else
                         {
-                            Log("[WARN] Voice zip not found at " + zipPath);
+                            string voiceZip = ResolveOrDownload("Shadow-Hearts-SH1-AI-Voice-Mod-v1.1-CustomMainCast.zip");
+                            if (!string.IsNullOrEmpty(voiceZip))
+                            {
+                                Log("[..] Extracting AI Voice Pack...");
+                                Directory.CreateDirectory(voicesDst);
+                                using (var zip = ZipFile.OpenRead(voiceZip))
+                                {
+                                    foreach (var entry in zip.Entries)
+                                    {
+                                        if (string.IsNullOrEmpty(entry.Name)) continue;
+                                        string fullName = entry.FullName.Replace('\\', '/');
+                                        int idx = fullName.IndexOf("mods/voices/", StringComparison.OrdinalIgnoreCase);
+                                        if (idx >= 0)
+                                        {
+                                            string rel = fullName.Substring(idx + "mods/voices/".Length);
+                                            string outPath = Path.Combine(voicesDst, rel.Replace('/', Path.DirectorySeparatorChar));
+                                            Directory.CreateDirectory(Path.GetDirectoryName(outPath));
+                                            entry.ExtractToFile(outPath, true);
+                                        }
+                                    }
+                                }
+                                Log("[OK] AI Voice Pack extracted.");
+                            }
                         }
                     }
 
-                    Dispatcher.Invoke(() => _progress.Value = 60);
+                    Dispatcher.Invoke(() => _progress.Value = 70);
 
-                    if (File.Exists(keysIni))
-                    {
-                        var lines = File.ReadAllLines(keysIni).ToList();
-                        UpdateIniToken(lines, "active_mods", "voices", doVoices);
-                        UpdateIniToken(lines, "texture_packs", "SH1_HD_Pack", doTex);
-                        UpdateIniToken(lines, "texture_packs", "SH1_HD_BG", doBg);
-                        UpdateIniToken(lines, "video_packs", "SH1_HD_FMV", doFmv);
-                        SetIniValue(lines, "hd_textures", (doTex || doBg) ? "on" : "off");
-                        SetIniValue(lines, "hd_fmv", doFmv ? "on" : "off");
-                        File.WriteAllLines(keysIni, lines);
-                        Log("[OK] Updated " + keysIni);
-                    }
-                    else
-                    {
-                        Log("[WARN] keys.ini not found at " + keysIni);
-                    }
+                    var lines = File.Exists(keysIni) ? File.ReadAllLines(keysIni).ToList() : new List<string>();
+                    UpdateIniToken(lines, "active_mods", "voices", doVoices);
+                    UpdateIniToken(lines, "texture_packs", "SH1_HD_Pack", doTex);
+                    UpdateIniToken(lines, "texture_packs", "SH1_HD_BG", doBg);
+                    UpdateIniToken(lines, "video_packs", "SH1_HD_FMV", doFmv);
+                    SetIniValue(lines, "hd_textures", (doTex || doBg) ? "on" : "off");
+                    SetIniValue(lines, "hd_fmv", doFmv ? "on" : "off");
+                    File.WriteAllLines(keysIni, lines);
+                    Log("[OK] Updated " + keysIni);
 
-                    Dispatcher.Invoke(() => _progress.Value = 85);
+                    Dispatcher.Invoke(() => _progress.Value = 88);
 
                     if (doShortcut)
                     {
-                        string launcherExe = Path.Combine(_voicePackRoot, "dist", "ShadowHearts_Launcher.exe");
-                        if (File.Exists(launcherExe))
+                        string launcherSrc = ResolveOrDownload("ShadowHearts_Launcher.exe");
+                        if (!string.IsNullOrEmpty(launcherSrc))
                         {
+                            string launcherDst = Path.Combine(installDir, "ShadowHearts_Launcher.exe");
+                            if (!string.Equals(Path.GetFullPath(launcherSrc), Path.GetFullPath(launcherDst), StringComparison.OrdinalIgnoreCase))
+                                File.Copy(launcherSrc, launcherDst, true);
+
                             string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
-                            string lnkPath = Path.Combine(desktop, "Shadow Hearts Launcher.lnk");
+                            string lnkPath = Path.Combine(desktop, "Shadow Hearts.lnk");
                             string ps = "$ws = New-Object -ComObject WScript.Shell; $s = $ws.CreateShortcut('" +
                                         lnkPath.Replace("'", "''") + "'); $s.TargetPath = '" +
-                                        launcherExe.Replace("'", "''") + "'; $s.WorkingDirectory = '" +
-                                        Path.GetDirectoryName(launcherExe).Replace("'", "''") + "'; $s.Save()";
+                                        launcherDst.Replace("'", "''") + "'; $s.WorkingDirectory = '" +
+                                        installDir.Replace("'", "''") + "'; $s.Save()";
                             var psi = new ProcessStartInfo("powershell.exe", "-NoProfile -Command \"" + ps + "\"")
                             {
                                 CreateNoWindow = true,
                                 UseShellExecute = false
                             };
                             Process.Start(psi).WaitForExit();
-                            Log("[OK] Created Desktop shortcut: Shadow Hearts Launcher.lnk");
+                            Log("[OK] Created Desktop shortcut: Shadow Hearts.lnk");
                         }
                     }
 
@@ -362,7 +379,7 @@ namespace ShadowHeartsTools
                         _btnInstall.IsEnabled = true;
                         _btnInstall.Content = "REINSTALL";
                     });
-                    Log("[DONE] Shadow Hearts setup complete!");
+                    Log("[DONE] Standalone Shadow Hearts setup complete!");
                 }
                 catch (Exception ex)
                 {
@@ -372,12 +389,43 @@ namespace ShadowHeartsTools
             });
         }
 
-        private void LaunchLauncher()
+        private string ResolveOrDownload(string fileName)
         {
-            string launcherExe = Path.Combine(_voicePackRoot, "dist", "ShadowHearts_Launcher.exe");
-            if (File.Exists(launcherExe))
+            string exeDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? "";
+            string[] candidates = new[]
             {
-                Process.Start(new ProcessStartInfo { FileName = launcherExe, UseShellExecute = true });
+                Path.Combine(exeDir, fileName),
+                Path.Combine(_voicePackRoot, "dist", fileName)
+            };
+            foreach (var c in candidates)
+            {
+                if (File.Exists(c)) return c;
+            }
+            try
+            {
+                string tmp = Path.Combine(Path.GetTempPath(), fileName);
+                Log("[..] Downloading " + fileName + " from GitHub Releases...");
+                using (var wc = new WebClient())
+                {
+                    wc.Headers.Add("User-Agent", "ShadowHearts-Setup/1.2.0");
+                    wc.DownloadFile(ReleaseBaseUrl + fileName, tmp);
+                }
+                return tmp;
+            }
+            catch (Exception ex)
+            {
+                Log("[WARN] Could not obtain " + fileName + ": " + ex.Message);
+                return "";
+            }
+        }
+
+        private void LaunchLauncher(string installDir)
+        {
+            string exe = Path.Combine(installDir, "ShadowHearts_Launcher.exe");
+            if (!File.Exists(exe)) exe = Path.Combine(_voicePackRoot, "dist", "ShadowHearts_Launcher.exe");
+            if (File.Exists(exe))
+            {
+                Process.Start(new ProcessStartInfo { FileName = exe, UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe) });
                 Close();
             }
         }
@@ -420,6 +468,41 @@ namespace ShadowHeartsTools
             if (enabled) lines.Add(key + " = " + token);
         }
 
+        private static TextBlock MakeFieldLabel(string text)
+        {
+            return new TextBlock
+            {
+                Text = text,
+                FontSize = 11,
+                Foreground = BrushFrom("#B5A798"),
+                Margin = new Thickness(0, 0, 0, 4)
+            };
+        }
+
+        private static Grid MakeBrowseRow(out TextBox box, string initial, Action onBrowse)
+        {
+            var g = new Grid { Margin = new Thickness(0, 0, 0, 10) };
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(86) });
+            box = new TextBox
+            {
+                Text = initial,
+                Background = BrushFrom("#1E1A22"),
+                Foreground = BrushFrom("#EAE3D2"),
+                BorderBrush = BrushFrom("#453B44"),
+                Padding = new Thickness(8, 5, 8, 5),
+                FontSize = 12
+            };
+            var btn = MakeSecondaryButton("Browse...");
+            btn.Margin = new Thickness(8, 0, 0, 0);
+            btn.Click += (s, e) => onBrowse();
+            Grid.SetColumn(box, 0);
+            Grid.SetColumn(btn, 1);
+            g.Children.Add(box);
+            g.Children.Add(btn);
+            return g;
+        }
+
         private static CheckBox MakeCheck(string text, bool checkedByDefault)
         {
             return new CheckBox
@@ -428,7 +511,7 @@ namespace ShadowHeartsTools
                 IsChecked = checkedByDefault,
                 Foreground = BrushFrom("#EAE3D2"),
                 FontSize = 12,
-                Margin = new Thickness(0, 3, 0, 3)
+                Margin = new Thickness(0, 2.5, 0, 2.5)
             };
         }
 

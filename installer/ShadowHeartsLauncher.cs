@@ -20,7 +20,15 @@ namespace ShadowHeartsTools
         private const string ReleasesApiUrl = "https://api.github.com/repos/angelicrequiem/Shadow-Hearts/releases/latest";
         private const string ReleasesPageUrl = "https://github.com/angelicrequiem/Shadow-Hearts/releases";
 
-        private readonly string _defaultNocturneDir = @"C:\Recomp Library\shadow-hearts-nocturne";
+        private readonly string _defaultNocturneDir = ResolveDefaultInstallDir();
+
+        private static string ResolveDefaultInstallDir()
+        {
+            string exeDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? "";
+            if (File.Exists(Path.Combine(exeDir, "engine", "nfg_ps2.exe"))) return exeDir;
+            if (Directory.Exists(@"C:\Games\Shadow Hearts")) return @"C:\Games\Shadow Hearts";
+            return @"C:\Recomp Library\shadow-hearts-nocturne";
+        }
         private readonly string _voicePackRoot = @"C:\Users\angel\.gemini\antigravity\scratch\shadow-hearts-voice-pack";
 
         private TextBox _dirBox;
