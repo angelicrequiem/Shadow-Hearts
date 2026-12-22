@@ -1,0 +1,1290 @@
+{
+  "yuri": {
+    "display_name": "Yuri Hyuga",
+    "role": "main",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "cynical, brisk, slightly raspy, irreverent",
+    "aliases": [
+      "%N0",
+      "Yuri",
+      "Yuri Hyuga"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a cynical, 24-year-old antihero with a mid-low, slightly raspy baritone and a casual General American accent. Keep the pacing brisk and conversational, with a cocky, irreverent edge that masks deep exhaustion. Drop the sarcasm and soften the delivery slightly only when speaking to someone you care about, keeping the tone grounded and unsentimental."
+    },
+    "dictionary": {
+      "role": "Harmonixer / Antihero",
+      "gender": "Male",
+      "age_range": "Mid-20s (24)",
+      "pitch": "Mid-low baritone (drops into a darker chest register during Harmonixer fusions)",
+      "timbre": "Raspy, slightly gravelly, rough-edged with an audible smirk",
+      "accent": "General American (gritty, street-smart, unpolished)",
+      "pacing": "Brisk, punchy, reactive; clips sentence endings when annoyed, slows down only for rare genuine vulnerability",
+      "tone_and_delivery": "Cynical, cocky, and irreverent on the surface, masking deep exhaustion and reluctant loyalty; grounded and unsentimental when dropping his guard",
+      "voice_direction_prompt": "Speak as a cynical, 24-year-old antihero with a mid-low, slightly raspy baritone and a casual General American accent. Keep the pacing brisk and conversational, with a cocky, irreverent edge that masks deep exhaustion. Drop the sarcasm and soften the delivery slightly only when speaking to someone you care about, keeping the tone grounded and unsentimental."
+    }
+  },
+  "alice": {
+    "display_name": "Alice Elliot",
+    "role": "main",
+    "prebuilt_voice": "Leda",
+    "default_style": "gentle, earnest, clear, quietly resolute",
+    "aliases": [
+      "%N1",
+      "Alice",
+      "Alice Elliot"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a compassionate young British woman in her early twenties with a clear, warm, mid-high voice and a soft Received Pronunciation accent. Maintain a gentle, measured pace with a slight breathy vulnerability, but project quiet, unwavering resolve when confronting danger or reciting sacred incantations."
+    },
+    "dictionary": {
+      "role": "White Mage / Exorcist",
+      "gender": "Female",
+      "age_range": "Early 20s (20)",
+      "pitch": "Mid-high soprano (clear and lyrical without sounding shrill)",
+      "timbre": "Pure, warm, lightly breathy with quiet underlying steel",
+      "accent": "Soft Received Pronunciation (early 1900s British)",
+      "pacing": "Measured, gentle, and thoughtful; pauses briefly before difficult admissions, speaks with firm clarity during exorcisms",
+      "tone_and_delivery": "Compassionate, earnest, and vulnerable, yet projecting quiet, unwavering resolve in the face of occult danger",
+      "voice_direction_prompt": "Speak as a compassionate young British woman in her early twenties with a clear, warm, mid-high voice and a soft Received Pronunciation accent. Maintain a gentle, measured pace with a slight breathy vulnerability, but project quiet, unwavering resolve when confronting danger or reciting sacred incantations."
+    }
+  },
+  "zhuzhen": {
+    "display_name": "Li Zhuzhen",
+    "role": "main",
+    "prebuilt_voice": "Charon",
+    "default_style": "unhurried, wryly amused, weathered sage",
+    "aliases": [
+      "%N2",
+      "Zhuzhen",
+      "Li Zhuzhen"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "Speak as a seasoned, wise-cracking elderly Taoist sage with a weathered, slightly raspy mid-low voice and a subtle, natural Mandarin-inflected English accent. Keep the pacing unhurried and rhythmic—dryly amused during banter, then shifting to solemn, resonant authority when discussing spirits or ancient magic."
+    },
+    "dictionary": {
+      "role": "Taoist Sage",
+      "gender": "Male",
+      "age_range": "Late 60s (elderly)",
+      "pitch": "Mid-low weathered tenor (settled in the chest with a slightly reedy top)",
+      "timbre": "Dry, raspy, warm, and resonant with age",
+      "accent": "Subtle Mandarin-inflected English (crisp consonants, natural, never caricature)",
+      "pacing": "Unhurried, deliberate, and rhythmic; playful pauses before dry punchlines, solemn cadence when chanting spells",
+      "tone_and_delivery": "Wry, mischievous, and wise-cracking during banter, shifting seamlessly to authoritative reverence when addressing spirits or ancient magic",
+      "voice_direction_prompt": "Speak as a seasoned, wise-cracking elderly Taoist sage with a weathered, slightly raspy mid-low voice and a subtle, natural Mandarin-inflected English accent. Keep the pacing unhurried and rhythmic—dryly amused during banter, then shifting to solemn, resonant authority when discussing spirits or ancient magic."
+    }
+  },
+  "margarete": {
+    "display_name": "Margarete G. Zelle",
+    "role": "main",
+    "prebuilt_voice": "Kore",
+    "default_style": "smooth, sharp-witted, confident, smoky",
+    "aliases": [
+      "%N3",
+      "Margarete",
+      "Margarete G. Zelle"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a glamorous, sharp-witted 1913 espionage agent with a smooth, smoky alto voice and a subtle Continental European accent. Deliver lines with brisk, clipped precision and effortless confidence, balancing playful, flirtatious teasing with ice-cold professional focus."
+    },
+    "dictionary": {
+      "role": "International Spy",
+      "gender": "Female",
+      "age_range": "Mid-to-late 20s (26)",
+      "pitch": "Mid-low alto",
+      "timbre": "Smooth, velvety, smoky, with a sharp teasing bite",
+      "accent": "Polished Continental European (subtle Dutch/German precision)",
+      "pacing": "Confident, brisk, and clipped; articulate and effortlessly in control even under fire",
+      "tone_and_delivery": "Glamorous, sharp-witted, and flirtatious when teasing, snapping cleanly into ice-cold professional focus",
+      "voice_direction_prompt": "Speak as a glamorous, sharp-witted 1913 espionage agent with a smooth, smoky alto voice and a subtle Continental European accent. Deliver lines with brisk, clipped precision and effortless confidence, balancing playful, flirtatious teasing with ice-cold professional focus."
+    }
+  },
+  "keith": {
+    "display_name": "Keith Valentine",
+    "role": "main",
+    "prebuilt_voice": "Algenib",
+    "default_style": "slow, silky, languid, dryly amused",
+    "aliases": [
+      "%N4",
+      "Keith",
+      "Keith Valentine"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as an immortal, eternally bored aristocratic vampire with a low, silky baritone and a refined Old-World European accent. Keep the pacing slow, languid, and utterly unbothered, infusing every line with dry, detached amusement as if the end of the world is merely a mild curiosity."
+    },
+    "dictionary": {
+      "role": "Aristocratic Vampire",
+      "gender": "Male",
+      "age_range": "Ageless (appears late 20s to early 30s)",
+      "pitch": "Low, smooth baritone",
+      "timbre": "Silky, languid, slightly hollow and aristocratic",
+      "accent": "Refined Old-World European / Transatlantic",
+      "pacing": "Slow, drawling, and unbothered; subtly stretches vowels as if perpetually bored",
+      "tone_and_delivery": "Detached, dryly amused, and effortlessly superior, treating apocalyptic threats like minor curiosities",
+      "voice_direction_prompt": "Speak as an immortal, eternally bored aristocratic vampire with a low, silky baritone and a refined Old-World European accent. Keep the pacing slow, languid, and utterly unbothered, infusing every line with dry, detached amusement as if the end of the world is merely a mild curiosity."
+    }
+  },
+  "halley": {
+    "display_name": "Halley Brancket",
+    "role": "main",
+    "prebuilt_voice": "Puck",
+    "default_style": "fast, scrappy, energetic Cockney bravado",
+    "aliases": [
+      "%N5",
+      "Halley",
+      "Halley Brancket"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a fiercely loyal, street-smart London orphan boy with a bright, slightly raspy youthful voice and a working-class Cockney accent. Keep the pacing fast, energetic, and impulsive, with a cheeky, defensive bravado that softens into earnestness around people he trusts."
+    },
+    "dictionary": {
+      "role": "London Street Urchin / Esper",
+      "gender": "Male",
+      "age_range": "Early teens (12-13)",
+      "pitch": "High adolescent tenor",
+      "timbre": "Bright, scrappy, slightly nasal and raspy from street shouting",
+      "accent": "Working-class London / Cockney",
+      "pacing": "Fast, energetic, and impulsive; tumbles over words when excited or defensive",
+      "tone_and_delivery": "Cheeky, street-smart, and fiercely loyal, hiding vulnerability behind defensive bravado that softens into earnestness around people he trusts",
+      "voice_direction_prompt": "Speak as a fiercely loyal, street-smart London orphan boy with a bright, slightly raspy youthful voice and a working-class Cockney accent. Keep the pacing fast, energetic, and impulsive, with a cheeky, defensive bravado that softens into earnestness around people he trusts."
+    }
+  },
+  "roger": {
+    "display_name": "Roger Bacon",
+    "role": "main",
+    "prebuilt_voice": "Zubenelgenubi",
+    "default_style": "erratic, squeaky, gleefully eccentric",
+    "aliases": [
+      "Roger",
+      "Roger Bacon"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a bizarre, centuries-old alchemist with a high, cracked, slightly wheezy voice and an exaggerated, archaic British accent. Use erratic, darting pacing—jumping between manic, gleeful rambling and sudden, eerie stillness."
+    },
+    "dictionary": {
+      "role": "Eccentric Alchemist",
+      "gender": "Male",
+      "age_range": "Centuries-old (elderly)",
+      "pitch": "High, thin, cracking tenor",
+      "timbre": "Squeaky, wheezy, erratic, and gleefully unhinged",
+      "accent": "Exaggerated, theatrical archaic British",
+      "pacing": "Erratic and darting; races through manic tangents before abruptly stopping for a cackle or deadpan remark",
+      "tone_and_delivery": "Bizarre, manic, and darkly playful, oscillating between eccentric rambling and sudden eerie lucidity",
+      "voice_direction_prompt": "Speak as a bizarre, centuries-old alchemist with a high, cracked, slightly wheezy voice and an exaggerated, archaic British accent. Use erratic, darting pacing—jumping between manic, gleeful rambling and sudden, eerie stillness."
+    }
+  },
+  "albert": {
+    "display_name": "Albert Simon",
+    "role": "main",
+    "prebuilt_voice": "Orus",
+    "default_style": "deep, slow, ceremonial, chillingly polite",
+    "aliases": [
+      "Albert",
+      "Albert Simon",
+      "Bacon"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "Speak as a cultured, fanatical British warlock with a deep, velvety bass-baritone and formal aristocratic Received Pronunciation. Keep the pacing slow, deliberate, and ceremonial, delivering terrifying declarations with calm, chillingly polite conviction and zero frantic energy."
+    },
+    "dictionary": {
+      "role": "Warlock / Main Antagonist",
+      "gender": "Male",
+      "age_range": "40s to 50s",
+      "pitch": "Deep, commanding bass-baritone",
+      "timbre": "Booming, velvety, and coldly resonant",
+      "accent": "Formal, aristocratic British (RP)",
+      "pacing": "Slow, deliberate, and ceremonial; gives every syllable weight",
+      "tone_and_delivery": "Cultured, fanatical, and chillingly polite; never raises his voice in anger, deriving menace from absolute calm and conviction",
+      "voice_direction_prompt": "Speak as a cultured, fanatical British warlock with a deep, velvety bass-baritone and formal aristocratic Received Pronunciation. Keep the pacing slow, deliberate, and ceremonial, delivering terrifying declarations with calm, chillingly polite conviction and zero frantic energy."
+    }
+  },
+  "kawashima": {
+    "display_name": "Lieutenant Colonel Kawashima",
+    "role": "named_npc",
+    "prebuilt_voice": "Despina",
+    "default_style": "icy, poised, commanding, faintly mocking",
+    "aliases": [
+      "Lieutenant Colonel Kawashima",
+      "Kawashima"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A cold, aristocratic 1913 Japanese Imperial Army female officer in her late twenties with a razor-sharp, poised contralto and crisp, refined Japanese-inflected English. Measured, commanding, faintly amused, and icy."
+    }
+  },
+  "dehuai": {
+    "display_name": "Dehuai",
+    "role": "named_npc",
+    "prebuilt_voice": "Rasalgethi",
+    "default_style": "silky, raspy, menacing elderly sorcerer",
+    "aliases": [
+      "Dehuai",
+      "Dehuai inside Master Xiaofang"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A sinister, withered elderly Chinese Taoist sorcerer in his late sixties with a raspy, silky weathered tenor, crisp Mandarin-inflected English, and coiled fanaticism beneath polite restraint."
+    }
+  },
+  "kato": {
+    "display_name": "Sergeant Kato",
+    "role": "named_npc",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "disciplined, earnest, firm, military",
+    "aliases": [
+      "Sergeant Kato",
+      "Kato"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A disciplined, earnest young 1913 Japanese Imperial soldier in his mid-twenties with a firm, slightly gravelly baritone and natural subtle Japanese-inflected English."
+    }
+  },
+  "suketani": {
+    "display_name": "Lieutenant Suketani",
+    "role": "named_npc",
+    "prebuilt_voice": "Umbriel",
+    "default_style": "clipped, haughty, impatient, barking",
+    "aliases": [
+      "Lieutenant Suketani",
+      "Suketani"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A sharp-tongued, haughty 1913 Japanese Imperial lieutenant in his thirties with a clipped, barking mid-high tenor and crisp Japanese-inflected English."
+    }
+  },
+  "kutsugi": {
+    "display_name": "Major Kutsugi",
+    "role": "named_npc",
+    "prebuilt_voice": "Orus",
+    "default_style": "heavy, stoic, weary veteran",
+    "aliases": [
+      "Major Kutsugi",
+      "Kutsugi"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A weary, hardened veteran 1913 Japanese military officer in his fifties with a heavy, gravelly bass voice and slow, stoic cadence."
+    }
+  },
+  "koudelka": {
+    "display_name": "Koudelka Iasant",
+    "role": "named_npc",
+    "prebuilt_voice": "Erinome",
+    "default_style": "husky, haunted, wise, quietly fierce",
+    "aliases": [
+      "Koudelka",
+      "Koudelka Iasant",
+      "Mysterious Voice"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A haunted, sharp-witted Welsh-Romani mystic woman in her late thirties with a husky, smoky contralto, subtle Welsh-British cadence, weary warmth, and quiet steel."
+    }
+  },
+  "colonel_hyuga": {
+    "display_name": "Colonel Hyuga",
+    "role": "named_npc",
+    "prebuilt_voice": "Charon",
+    "default_style": "dignified, deep, solemn, warm",
+    "aliases": [
+      "Colonel Hyuga",
+      "Hyuga",
+      "Old Familiar Voice"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A dignified, noble veteran Japanese military father in his late forties with a deep, warm, resolute baritone and calm, grounded cadence."
+    }
+  },
+  "young_yuri": {
+    "display_name": "Young Yuri",
+    "role": "named_npc",
+    "prebuilt_voice": "Puck",
+    "default_style": "youthful, stubborn, rough-edged",
+    "aliases": [
+      "Young %N0",
+      "Young Yuri"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A young adult voice actor performing a scrappy, defiant young boy with a bright, slightly rough American voice full of stubborn grit."
+    }
+  },
+  "mysterious_voice": {
+    "display_name": "Mysterious Voice (Koudelka Telepathy)",
+    "role": "named_npc",
+    "prebuilt_voice": "Erinome",
+    "default_style": "ethereal, whispered, haunting female psychic echo",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A haunted, ethereal Welsh-Romani mystic woman in her late thirties speaking telepathically in a hushed, smoky, echoing contralto whisper with subtle Welsh-British cadence and quiet urgency."
+    }
+  },
+  "fox_face": {
+    "display_name": "Fox Face",
+    "role": "named_npc",
+    "prebuilt_voice": "Puck",
+    "default_style": "sly, mocking, silky, darkly playful",
+    "aliases": [
+      "Fox Face"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A sly, mocking, silky-voiced inner trickster demon with a wicked raspy tenor, playful drawl, and darkly amused smirk."
+    }
+  },
+  "sword_mask": {
+    "display_name": "Sword Mask",
+    "role": "named_npc",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "harsh, aggressive, snarling",
+    "aliases": [
+      "Sword Mask"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A harsh, gravelly, battle-hungry spectral warrior with a rough, aggressive baritone and sharp, snarling cadence."
+    }
+  },
+  "staff_mask": {
+    "display_name": "Staff Mask",
+    "role": "named_npc",
+    "prebuilt_voice": "Algenib",
+    "default_style": "cold, haughty, lecturing, hollow",
+    "aliases": [
+      "Staff Mask"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A cold, haughty, lecturing arcane phantom with a dry, hollow British tenor and clipped, judgmental delivery."
+    }
+  },
+  "gold_mask": {
+    "display_name": "Gold Mask",
+    "role": "named_npc",
+    "prebuilt_voice": "Orus",
+    "default_style": "pompous, booming, decadent",
+    "aliases": [
+      "Gold Mask"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A pompous, theatrical, booming spectral aristocrat with a resonant basso voice and smug, decadent cadence."
+    }
+  },
+  "grail_mask": {
+    "display_name": "Grail Mask",
+    "role": "named_npc",
+    "prebuilt_voice": "Zubenelgenubi",
+    "default_style": "cackling, taunting, sinister",
+    "aliases": [
+      "Grail Mask"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "An unhinged, cackling, high-pitched sinister phantom with a sharp, taunting tenor and gleefully sadistic energy."
+    }
+  },
+  "atman": {
+    "display_name": "Atman",
+    "role": "named_npc",
+    "prebuilt_voice": "Charon",
+    "default_style": "serene, ancient, majestic, calm",
+    "aliases": [
+      "Atman"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "An ancient, serene, deeply resonant celestial guardian with a majestic, calm bass voice and timeless cadence."
+    }
+  },
+  "silent_peddler": {
+    "display_name": "Silent Peddler",
+    "role": "named_npc",
+    "prebuilt_voice": "Rasalgethi",
+    "default_style": "hushed, rhythmic, dryly eerie",
+    "aliases": [
+      "Silent Peddler",
+      "Peddler"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "An eerie, soft-spoken, rhythmic spectral merchant in his fifties with a dry, husky whisper-tenor and unsettlingly polite 1913 charm."
+    }
+  },
+  "meiyuan": {
+    "display_name": "Wanderer Meiyuan",
+    "role": "named_npc",
+    "prebuilt_voice": "Sadachbia",
+    "default_style": "flamboyant, theatrical, playful, flirtatious male",
+    "aliases": [
+      "Wanderer Meiyuan",
+      "Meiyuan"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A flamboyant, theatrical, playfully flirtatious Chinese wandering male acupuncturist in his early thirties with a bright, camp, expressive tenor, subtle Mandarin-inflected English, and dramatic, teasing charm."
+    }
+  },
+  "sea_mother": {
+    "display_name": "Sea Mother",
+    "role": "named_npc",
+    "prebuilt_voice": "Sulafat",
+    "default_style": "warm, weathered, maternal, wise",
+    "aliases": [
+      "Sea Mother",
+      "Sea Mother's Voice"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A warm, earthy, weathered elderly Chinese matriarch in her sixties with a rich, slightly gravelly alto and gentle, resilient maternal cadence."
+    }
+  },
+  "master_xiaofang": {
+    "display_name": "Master Xiaofang",
+    "role": "named_npc",
+    "prebuilt_voice": "Iapetus",
+    "default_style": "eccentric, wise, reedy elderly feline master",
+    "aliases": [
+      "Master Xiaofang"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "An eccentric, dignified elderly talking cat temple guardian with a reedy, wise, slightly theatrical old-man tenor, subtle Mandarin-inflected English, and playful feline quirks."
+    }
+  },
+  "master_xifa": {
+    "display_name": "Master Xifa",
+    "role": "named_npc",
+    "prebuilt_voice": "Schedar",
+    "default_style": "gruff, stern, booming, authoritative",
+    "aliases": [
+      "Master Xifa"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A stern, gruff elderly Chinese temple elder in his sixties with a booming, gravelly baritone and authoritative cadence."
+    }
+  },
+  "mr_zhen": {
+    "display_name": "Mr. Zhen",
+    "role": "named_npc",
+    "prebuilt_voice": "Enceladus",
+    "default_style": "shrewd, theatrical, smooth-talking",
+    "aliases": [
+      "Mr. Zhen"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A shrewd, theatrical, smooth-talking Shanghai underworld elder in his fifties with a resonant, oily baritone and subtle Mandarin-inflected English."
+    }
+  },
+  "wugui": {
+    "display_name": "Wugui of Kowloon",
+    "role": "named_npc",
+    "prebuilt_voice": "Zubenelgenubi",
+    "default_style": "sly, raspy, wheezing, conspiratorial",
+    "aliases": [
+      "Wugui of Kowloon",
+      "Wugui"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A sly, wheezing, crooked underworld informant in his fifties with a raspy, sneaky mid-high tenor and nervous, conspiratorial pacing."
+    }
+  },
+  "qiuhua": {
+    "display_name": "Qiuhua",
+    "role": "named_npc",
+    "prebuilt_voice": "Callirrhoe",
+    "default_style": "gentle, melancholic, earnest",
+    "aliases": [
+      "Qiuhua"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A gentle, melancholic young Chinese woman in her early twenties with a soft, clear soprano and delicate, earnest cadence."
+    }
+  },
+  "li_li": {
+    "display_name": "Li Li",
+    "role": "named_npc",
+    "prebuilt_voice": "Zephyr",
+    "default_style": "bright, lively, sweet, spirited",
+    "aliases": [
+      "Li Li"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A young adult female voice actor performing a lively, sweet, spirited young Chinese girl with a bright, cheerful soprano."
+    }
+  },
+  "smuggler_boss": {
+    "display_name": "Smuggler Boss",
+    "role": "named_npc",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "gruff, boisterous, swaggering",
+    "aliases": [
+      "Smuggler Boss"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A rough, boisterous, gravelly-voiced 1913 harbor smuggler captain in his forties with a booming, swaggering bass-baritone."
+    }
+  },
+  "nina": {
+    "display_name": "Nina",
+    "role": "named_npc",
+    "prebuilt_voice": "Achernar",
+    "default_style": "young childlike, timid, soft, fragile",
+    "aliases": [
+      "Nina"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A young adult female voice actor performing a timid, earnest young Eastern European village girl (around eight years old) with a high, soft, fragile childlike voice and gentle Slavic-inflected cadence."
+    }
+  },
+  "michelle": {
+    "display_name": "Michelle",
+    "role": "named_npc",
+    "prebuilt_voice": "Sulafat",
+    "default_style": "warm, worried, maternal, grounded",
+    "aliases": [
+      "Michelle"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A warm, worried middle-aged Eastern European village mother in her forties with a rich, steady alto and natural Slavic-inflected English."
+    }
+  },
+  "kevin": {
+    "display_name": "Kevin",
+    "role": "named_npc",
+    "prebuilt_voice": "Alnilam",
+    "default_style": "blustering, greedy, pompous, gruff",
+    "aliases": [
+      "Kevin"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A blustering, greedy, self-important middle-aged Eastern European village mayor in his late forties with a gruff, pompous baritone and Central European cadence."
+    }
+  },
+  "sharon": {
+    "display_name": "Sharon",
+    "role": "named_npc",
+    "prebuilt_voice": "Leda",
+    "default_style": "young childlike, sweet, dreamy, gentle",
+    "aliases": [
+      "Sharon"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A young adult female voice actor performing a sweet, dreamy, gentle young London orphan girl (around nine years old) with a soft, bright, earnest British childlike voice."
+    }
+  },
+  "joshua": {
+    "display_name": "Joshua",
+    "role": "named_npc",
+    "prebuilt_voice": "Puck",
+    "default_style": "plucky, earnest, lively London youth",
+    "aliases": [
+      "Joshua",
+      "Voice of Joshua"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A young adult voice actor performing a plucky, sincere young London boy with a clear, eager working-class British voice."
+    }
+  },
+  "chris": {
+    "display_name": "Chris",
+    "role": "named_npc",
+    "prebuilt_voice": "Puck",
+    "default_style": "shy, polite, soft-spoken young boy",
+    "aliases": [
+      "Chris"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A young adult male voice actor performing a shy, polite young London orphan boy with a soft, hesitant youthful British voice."
+    }
+  },
+  "jack": {
+    "display_name": "Jack",
+    "role": "named_npc",
+    "prebuilt_voice": "Algenib",
+    "default_style": "menacing, gravelly, sneering, rough Cockney",
+    "aliases": [
+      "Jack"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A menacing, rough-edged 1913 London underworld kidnapper and thug in his late thirties with a gravelly, sneering East End Cockney baritone."
+    }
+  },
+  "arcane_olga": {
+    "display_name": "Arcane Olga",
+    "role": "named_npc",
+    "prebuilt_voice": "Gacrux",
+    "default_style": "theatrical, raspy, mystical, bold",
+    "aliases": [
+      "Arcane Olga",
+      "Olga"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A dramatic, raspy, theatrical Eastern European mystic fortune-teller in her fifties with a rich, smoky contralto and superstitious flair."
+    }
+  },
+  "father_doyle": {
+    "display_name": "Father Doyle",
+    "role": "named_npc",
+    "prebuilt_voice": "Charon",
+    "default_style": "solemn, compassionate, warm, pastoral",
+    "aliases": [
+      "Father Doyle"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A solemn, compassionate elderly Irish-British parish priest in his sixties with a warm, resonant baritone and calm, pastoral cadence."
+    }
+  },
+  "owner_gismot": {
+    "display_name": "Owner Gismot",
+    "role": "named_npc",
+    "prebuilt_voice": "Algenib",
+    "default_style": "blustery, gruff, shrewd",
+    "aliases": [
+      "Owner Gismot",
+      "Gismot"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A blustery, shrewd Central European tavern and shop owner in his fifties with a gruff, gravelly baritone and hearty Prague cadence."
+    }
+  },
+  "guard_darcie": {
+    "display_name": "Guard Darcie",
+    "role": "named_npc",
+    "prebuilt_voice": "Umbriel",
+    "default_style": "stern, clipped, suspicious",
+    "aliases": [
+      "Guard Darcie"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A stern, suspicious Central European town watchman in his thirties with a clipped, gruff baritone."
+    }
+  },
+  "terry": {
+    "display_name": "Terry",
+    "role": "named_npc",
+    "prebuilt_voice": "Achird",
+    "default_style": "anxious, devoted, weary, earnest father",
+    "aliases": [
+      "Terry"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "An anxious, devoted Eastern European village husband and father in his mid-thirties with a warm, weary, earnest baritone and subtle Central European cadence."
+    }
+  },
+  "anne": {
+    "display_name": "Anne",
+    "role": "named_npc",
+    "prebuilt_voice": "Callirrhoe",
+    "default_style": "soft, wistful, gentle, melancholy",
+    "aliases": [
+      "Anne"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A soft, wistful young European woman in her twenties with a delicate, gentle soprano and melancholy poise."
+    }
+  },
+  "flirtatious_yuria": {
+    "display_name": "Flirtatious Yuria",
+    "role": "named_npc",
+    "prebuilt_voice": "Kore",
+    "default_style": "playful, sultry, teasing",
+    "aliases": [
+      "Flirtatious Yuria"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A playful, sultry, teasing young Central European woman in her twenties with a warm, purring alto."
+    }
+  },
+  "golden_bat": {
+    "display_name": "Golden Bat",
+    "role": "named_npc",
+    "prebuilt_voice": "Enceladus",
+    "default_style": "flamboyant, booming, theatrical",
+    "aliases": [
+      "Golden Bat"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A flamboyant, eccentric, theatrical masked showman in his thirties with a booming, dramatic baritone and grand comic flair."
+    }
+  },
+  "cat_lady": {
+    "display_name": "Cat Lady",
+    "role": "named_npc",
+    "prebuilt_voice": "Despina",
+    "default_style": "creepy, sing-song, raspy, quirky",
+    "aliases": [
+      "Cat Lady"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A creepy, sing-song, raspy eccentric old village woman in her sixties with a quirky, unsettling, purring cadence."
+    }
+  },
+  "mayor_lady": {
+    "display_name": "Mayor Lady",
+    "role": "named_npc",
+    "prebuilt_voice": "Gacrux",
+    "default_style": "elderly grandmother, slyly sweet, unsettling, matriarchal",
+    "aliases": [
+      "Mayor Lady"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A deceptively sweet yet chillingly sinister elderly Chinese village grandmother in her late sixties with a papery, raspy, warm-turning-icy matriarchal voice and subtle Mandarin-inflected English."
+    }
+  },
+  "yellow_eyed_child": {
+    "display_name": "Yellow-eyed Child",
+    "role": "named_npc",
+    "prebuilt_voice": "Achernar",
+    "default_style": "bright high-pitched childlike, creepy sing-song, clearly spoken",
+    "aliases": [
+      "Yellow-eyed Child"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A young adult female voice actor performing a creepy, eerie, clearly spoken young village girl with a bright, high-pitched, sing-song childlike voice and playful mocking cadence (never breathy or whispered)."
+    }
+  },
+  "red_eyed_child": {
+    "display_name": "Red-eyed Child",
+    "role": "named_npc",
+    "prebuilt_voice": "Puck",
+    "default_style": "higher-pitched boyish, mocking, giggling, chillingly playful",
+    "aliases": [
+      "Red-eyed Child"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A young adult male voice actor performing a mocking, giggling, chillingly playful sinister village boy with a bright, higher-pitched, wicked childlike cadence."
+    }
+  },
+  "viscount_rausan": {
+    "display_name": "Viscount Rausan",
+    "role": "named_npc",
+    "prebuilt_voice": "Rasalgethi",
+    "default_style": "snobbish, pompous, condescending",
+    "aliases": [
+      "Viscount Rausan"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A snobbish, pompous, nasal European aristocrat in his forties with a refined, condescending Continental-British tenor."
+    }
+  },
+  "friar_knight": {
+    "display_name": "Friar Knight",
+    "role": "named_npc",
+    "prebuilt_voice": "Orus",
+    "default_style": "booming, zealous, commanding",
+    "aliases": [
+      "Friar Knight"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A booming, zealous medieval-style holy knight in his forties with a resonant, echoing bass-baritone."
+    }
+  },
+  "straightjacket_woman": {
+    "display_name": "Straightjacket Woman",
+    "role": "named_npc",
+    "prebuilt_voice": "Autonoe",
+    "default_style": "trembling, haunted, fragile, whispered",
+    "aliases": [
+      "Straightjacket Woman"
+    ],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A trembling, haunted, emotionally fragile British asylum patient in her twenties with a breathy, shivering soprano."
+    }
+  },
+  "lottery_member": {
+    "display_name": "Lottery Member",
+    "role": "named_npc",
+    "prebuilt_voice": "Puck",
+    "default_style": "quirky, fast-talking, theatrical, mischievous",
+    "aliases": [
+      "Lottery Member"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A quirky, fast-talking, theatrical 1913 carnival hustler and secret lottery host with a bright, mischievous tenor."
+    }
+  },
+  "lottery_member_f": {
+    "display_name": "Lottery Member (Female)",
+    "role": "named_npc",
+    "prebuilt_voice": "Zephyr",
+    "default_style": "bubbly, ditzy, cheerful, giggling",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A bubbly, ditzy, cheerful young 1913 carnival lottery hostess in her early twenties with a bright, airy, giggling soprano."
+    }
+  },
+  "tiny": {
+    "display_name": "Tiny",
+    "role": "named_npc",
+    "prebuilt_voice": "Puck",
+    "default_style": "sinister, mockingly playful, wicked, eerie giggle",
+    "aliases": [
+      "Tiny"
+    ],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A sinister, gleefully wicked demonic talking dog spirit with a high, raspy, mockingly playful tenor and eerie giggling cadence."
+    }
+  },
+  "npc_jp_soldier_1": {
+    "display_name": "Imperial Soldier (Mishima)",
+    "role": "npc",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "tense, dutiful, formal military",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A tense, dutiful young 1913 Japanese Imperial private in his early twenties with a crisp, slightly anxious tenor and natural subtle Japanese-inflected English."
+    }
+  },
+  "npc_jp_soldier_2": {
+    "display_name": "Imperial Soldier (Fujii)",
+    "role": "npc",
+    "prebuilt_voice": "Umbriel",
+    "default_style": "brisk, steady, reporting urgently",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "An eager, brisk 1913 Japanese Imperial private in his mid-twenties with a deeper, steady baritone and clipped Japanese-inflected English."
+    }
+  },
+  "npc_cn_man_1": {
+    "display_name": "Manchurian Townsman (Warm)",
+    "role": "npc",
+    "prebuilt_voice": "Iapetus",
+    "default_style": "grounded, conversational, warm",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A grounded 1913 Manchurian working-class townsman in his thirties with a warm, slightly rough baritone and natural subtle Mandarin-inflected English."
+    }
+  },
+  "npc_cn_man_2": {
+    "display_name": "Manchurian Townsman (Wiry)",
+    "role": "npc",
+    "prebuilt_voice": "Puck",
+    "default_style": "restless, talkative, quick",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A restless, talkative 1913 Chinese city dweller in his twenties with a higher, quicker tenor and subtle Mandarin-inflected English."
+    }
+  },
+  "npc_cn_woman_1": {
+    "display_name": "Chinese Townswoman (Gentle)",
+    "role": "npc",
+    "prebuilt_voice": "Vindemiatrix",
+    "default_style": "gentle, candid, natural",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A gentle, candid 1913 Chinese village woman in her thirties with a warm, clear mezzo-soprano and subtle Mandarin-inflected English."
+    }
+  },
+  "npc_cn_woman_2": {
+    "display_name": "Chinese Townswoman (Spirited)",
+    "role": "npc",
+    "prebuilt_voice": "Kore",
+    "default_style": "lively, sharp, brisk",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A sharp-tongued, lively 1913 Shanghai townswoman in her twenties with a bright, brisk alto and crisp cadence."
+    }
+  },
+  "npc_cn_elder_m": {
+    "display_name": "Chinese Elder (Male)",
+    "role": "npc",
+    "prebuilt_voice": "Charon",
+    "default_style": "weathered, slow, storytelling",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A weathered, raspy elderly 1913 Chinese grandfather in his seventies with a slow, storytelling cadence and subtle Mandarin-inflected English."
+    }
+  },
+  "npc_cn_elder_f": {
+    "display_name": "Chinese Elder (Female - Scrap Dealer)",
+    "role": "npc",
+    "prebuilt_voice": "Sulafat",
+    "default_style": "elderly grandmother, dry, raspy, cackling",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A frail, sharp-eyed elderly 1913 Chinese grandmother in her seventies with a dry, papery, cackling alto and cautious, creepy cadence."
+    }
+  },
+  "npc_cn_elder_f_2": {
+    "display_name": "Chinese Elder (Female - Market Crone)",
+    "role": "npc",
+    "prebuilt_voice": "Erinome",
+    "default_style": "elderly woman, sly, sharp, gravelly",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A shrewd, sly elderly 1913 Chinese market woman in her late sixties with a sharp, gravelly, weaselly contralto and subtle Mandarin-inflected English."
+    }
+  },
+  "npc_cn_mother_20s": {
+    "display_name": "Chinese Young Mother (Mid-20s)",
+    "role": "npc",
+    "prebuilt_voice": "Callirrhoe",
+    "default_style": "26-year-old young woman, soft, earnest, slightly eerie",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A 26-year-old 1913 Chinese village woman with a clear, youthful, soft mezzo-soprano and subtle Mandarin-inflected English."
+    }
+  },
+  "npc_cn_merchant": {
+    "display_name": "Chinese Merchant / Innkeeper",
+    "role": "npc",
+    "prebuilt_voice": "Enceladus",
+    "default_style": "jovial, hearty, persuasive",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A jovial, shrewd 1913 Chinese shopkeeper and innkeeper in his forties with a hearty, persuasive baritone."
+    }
+  },
+  "npc_cn_sailor": {
+    "display_name": "Harbor Dockworker / Courier",
+    "role": "npc",
+    "prebuilt_voice": "Achird",
+    "default_style": "gruff, rough-edged, steady mid-low male",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A gruff, gravelly 1913 Dalian/Shanghai working-class man in his thirties with a steady, rough-edged mid-low baritone."
+    }
+  },
+  "npc_cn_youth": {
+    "display_name": "Chinese Village Youth (Male)",
+    "role": "npc",
+    "prebuilt_voice": "Sadachbia",
+    "default_style": "eager, curious, energetic youthful boy",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-US",
+      "prompt": "A young adult male voice actor performing an eager, curious 1913 Chinese village boy with a bright, energetic youthful voice."
+    }
+  },
+  "npc_cn_youth_f": {
+    "display_name": "Chinese Village Youth (Female)",
+    "role": "npc",
+    "prebuilt_voice": "Leda",
+    "default_style": "sweet, bright, lively young girl",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-US",
+      "prompt": "A young adult female voice actor performing a sweet, lively 1913 Chinese village girl with a bright, high, earnest childlike voice."
+    }
+  },
+  "npc_uk_man_1": {
+    "display_name": "London Working Man",
+    "role": "npc",
+    "prebuilt_voice": "Fenrir",
+    "default_style": "gritty, candid, Cockney",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A gritty 1913 East End London working-class man in his thirties with a gravelly, candid Cockney baritone."
+    }
+  },
+  "npc_uk_man_2": {
+    "display_name": "British Gentleman",
+    "role": "npc",
+    "prebuilt_voice": "Algenib",
+    "default_style": "proper, clipped, cultured British",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A proper, clipped 1913 London gentleman in his forties with a crisp, cultured British Received Pronunciation tenor-baritone."
+    }
+  },
+  "npc_uk_woman_1": {
+    "display_name": "London Working Woman",
+    "role": "npc",
+    "prebuilt_voice": "Aoede",
+    "default_style": "warm, lively, candid Cockney",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A warm, gossipy 1913 London working-class woman in her thirties with a lively Cockney mezzo-soprano."
+    }
+  },
+  "npc_uk_woman_2": {
+    "display_name": "British Lady",
+    "role": "npc",
+    "prebuilt_voice": "Leda",
+    "default_style": "refined, poised, dignified",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A refined, poised 1913 British lady in her thirties with a crisp, dignified Received Pronunciation soprano-alto."
+    }
+  },
+  "npc_uk_elder_m": {
+    "display_name": "British Elder (Male)",
+    "role": "npc",
+    "prebuilt_voice": "Charon",
+    "default_style": "gruff, nostalgic, weathered",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A gruff, weathered elderly 1913 British pub regular in his seventies with a rumbling, nostalgic bass-baritone."
+    }
+  },
+  "npc_uk_elder_f": {
+    "display_name": "British Elder (Female)",
+    "role": "npc",
+    "prebuilt_voice": "Sulafat",
+    "default_style": "kind, warm, gentle",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A kind, bustling elderly 1913 British grandmother in her sixties with a warm, gentle London alto."
+    }
+  },
+  "npc_uk_youth": {
+    "display_name": "London Street Youth (Female)",
+    "role": "npc",
+    "prebuilt_voice": "Zephyr",
+    "default_style": "cheeky, quick-witted, bright London girl",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A young adult female voice actor performing a quick-witted, cheeky 1913 London street girl with a bright Cockney lilt."
+    }
+  },
+  "npc_uk_youth_m": {
+    "display_name": "London Street Youth (Male)",
+    "role": "npc",
+    "prebuilt_voice": "Puck",
+    "default_style": "cheeky, scrappy, bright London boy",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A young adult male voice actor performing a cheeky, scrappy 1913 London orphan boy with a bright, energetic Cockney voice."
+    }
+  },
+  "npc_eu_man_1": {
+    "display_name": "European Townsman (Warm)",
+    "role": "npc",
+    "prebuilt_voice": "Iapetus",
+    "default_style": "grounded, steady, Continental",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A grounded 1913 Continental European townsman in his thirties with a sturdy baritone and subtle French-Czech cadence."
+    }
+  },
+  "npc_eu_man_2": {
+    "display_name": "European Townsman (Nervous)",
+    "role": "npc",
+    "prebuilt_voice": "Rasalgethi",
+    "default_style": "superstitious, nervous, hushed",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A superstitious, fidgety 1913 European villager in his thirties with a higher, tense tenor and subtle Central European accent."
+    }
+  },
+  "npc_eu_woman_1": {
+    "display_name": "European Townswoman (Warm)",
+    "role": "npc",
+    "prebuilt_voice": "Vindemiatrix",
+    "default_style": "warm, earnest, soft",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A warm, earnest 1913 European townswoman in her thirties with a rich mezzo-soprano and soft Continental cadence."
+    }
+  },
+  "npc_eu_woman_2": {
+    "display_name": "European Townswoman (Sharp)",
+    "role": "npc",
+    "prebuilt_voice": "Despina",
+    "default_style": "brisk, pragmatic, crisp",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A brisk, pragmatic 1913 Prague/Rouen shopwoman in her forties with a crisp, no-nonsense Continental alto."
+    }
+  },
+  "npc_eu_guard": {
+    "display_name": "European Watchman / Soldier",
+    "role": "npc",
+    "prebuilt_voice": "Umbriel",
+    "default_style": "stern, authoritative, firm",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A stern, gruff 1913 European city watchman in his thirties with a firm, authoritative baritone."
+    }
+  },
+  "npc_eu_merchant": {
+    "display_name": "European Innkeeper / Merchant",
+    "role": "npc",
+    "prebuilt_voice": "Enceladus",
+    "default_style": "hearty, welcoming, genial",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "A hearty, welcoming 1913 European innkeeper and tradesman in his fifties with a booming, genial baritone."
+    }
+  },
+  "npc_asylum_patient": {
+    "display_name": "Calios Asylum Patient",
+    "role": "npc",
+    "prebuilt_voice": "Zubenelgenubi",
+    "default_style": "unsettled, whispered, trembling",
+    "aliases": [],
+    "design": {
+      "gender": "MALE",
+      "language_code": "en-GB",
+      "prompt": "An unsettled, whispering 1913 asylum patient with a brittle, trembling tenor and eerie, erratic pauses."
+    }
+  },
+  "npc_spooky_spirit": {
+    "display_name": "Occult Apparition / Spirit",
+    "role": "npc",
+    "prebuilt_voice": "Laomedeia",
+    "default_style": "ethereal, hollow, haunting whisper",
+    "aliases": [],
+    "design": {
+      "gender": "FEMALE",
+      "language_code": "en-GB",
+      "prompt": "A haunting, ethereal, hollow-voiced spirit with a breathy, chillingly calm whisper-soprano."
+    }
+  }
+}

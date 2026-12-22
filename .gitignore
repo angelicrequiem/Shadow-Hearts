@@ -1,0 +1,17 @@
+# Secrets / local environment
+.env
+.env.local
+
+# Generated audio & large release archives
+build/
+dist/*.zip
+*.mp3
+*.wav
+
+# Python / OS artifacts
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

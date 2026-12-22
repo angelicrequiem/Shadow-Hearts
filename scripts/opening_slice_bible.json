@@ -1,0 +1,320 @@
+{
+  "model": "gemini-4-hydrogen",
+  "story_overview": "Set in 1913 Manchuria against a backdrop of gothic occult horror and pulp noir, brash young Harmonixer Yuri Hyuga is compelled by a painful telepathic voice to rescue medium Alice Elliot from an Imperial Japanese train hijacked by the warlock impostor 'Roger Bacon' (Albert Simon). Fleeing into the wilderness as ruthless Lt. Col. Kawashima mobilizes troops to recapture Alice, the pair bond over shared losses and eerie spiritual sensitivity before walking into a trap in Zhaoyang Village, a sealed town overrun by vengeful animal spirits and cannibals. Aided by eccentric Daoist exorcist Master Zhuzhen and oddball acupuncturist Meiyuan, they uncover a sea of blood, smoke out the Cat Lady matriarch, and destroy the demon Yamaraja to break the village seal. Simultaneously, Yuri's inner Graveyard of the Soul grows heavy with the Malice of slain monsters, forcing him to confront the taunting Four Masks, his nightmare trauma Fox Face, his late father Colonel Hyuga, and the soul-executioner Atman—ultimately fighting into the Dark Side to break the fatal contract Alice made to save his life.",
+  "character_notes": {
+    "yuri": {
+      "cast_id": "yuri",
+      "arc_and_relationships": "Protagonist (~21). Begins as a cocky, street-smart punk hiding deep childhood trauma over his murdered parents and reluctant obedience to Koudelka's voice. Evolves from teasing and exasperatedly babysitting Alice into fiercely devoted protector and lover, willing to storm hell (Atman's chamber) to save her, while finding closure and courage through his late father Colonel Hyuga and sparring playfully with Zhuzhen.",
+      "vocal_consistency_rule": "Young adult male, gritty medium-low baritone with a rough, snappy, Brooklyn/street-tough cadence; keep his bravado breezy and rhythmic even when cornered, dropping into genuine vulnerability only during severe psychic headaches, memories of his father, or desperate moments for Alice."
+    },
+    "alice": {
+      "cast_id": "alice",
+      "arc_and_relationships": "Deuteragonist (~20). Initially traumatized, skittish, and terrified of her own occult 'Demon Eyes' power after surviving the train massacre and losing her father. Gradually gains quiet resolve and warmth alongside Yuri, accepting her feelings for him enough to secretly pledge her soul to the Four Masks to shield him from Fox Face before Yuri rescues her.",
+      "vocal_consistency_rule": "Young adult female, clear, gentle, slightly breathy soprano with refined, polite diction; never shrill or cartoonish—fear should sound trembling and hushed, while resolve should sound calm, sincere, and softly resonant."
+    },
+    "albert": {
+      "cast_id": "albert",
+      "arc_and_relationships": "Appearing under the alias 'Bacon' (posing as the legendary Roger Bacon). Antagonistic, arrogant Western occultist hunting Alice on the train, caught completely off-guard when Yuri's Harmonixer fusion power erupts.",
+      "vocal_consistency_rule": "Mature aristocratic male, crisp, theatrical mid-low baritone with cultured contempt and unhurried enunciation; maintain poised arrogance that cracks only into sharp, genuine shock at the end of TT_05_0E."
+    },
+    "kawashima": {
+      "cast_id": "kawashima",
+      "arc_and_relationships": "Imperial Japanese Army Lieutenant Colonel investigating the train slaughter. Cold, ambitious, sadistically sarcastic toward incompetent subordinates (Privates Mishima and Fujii), and determined to seize Alice for her father and outmaneuver her rival in Shanghai.",
+      "vocal_consistency_rule": "Adult female officer, icy, commanding contralto with clipped military precision and venomous dry wit; keep pitch controlled and low, using faint amused sighs or predatory purrs rather than raising volume."
+    },
+    "koudelka": {
+      "cast_id": "koudelka",
+      "arc_and_relationships": "Telepathic 'Mysterious Voice' echoing across distance to guide Yuri toward Alice and warn them away from Zhaoyang Village's man-eating trap. Painful to Yuri's head yet benign and protective to Alice.",
+      "vocal_consistency_rule": "Mature female medium, ethereal, hollow, straining alto with fractured, echoing cadence as if forcing words through static across miles; maintain steady haunting gravity without sounding monstrous."
+    },
+    "fox_face": {
+      "cast_id": "fox_face",
+      "arc_and_relationships": "Sinister masked manifestation of Yuri's deepest fear and guilt, wearing his father's voice/image to taunt him in HG_05_0N. Exploits the Malice of monsters Yuri has slain and Alice's awakening power to try to devour Yuri's soul.",
+      "vocal_consistency_rule": "Mature male, silken, mocking, unnervingly intimate baritone—echoing Colonel Hyuga's timbre twisted into cold, sadistic amusement; slow, deliberate pacing that chills rather than shouts."
+    },
+    "colonel_hyuga": {
+      "cast_id": "colonel_hyuga",
+      "arc_and_relationships": "Yuri's late father (Ben Hyuga), appearing inside the sunset memories of the Graveyard of the Soul. Warm, steady, and protective, having sealed the Seraphic Radiance within himself to shield Yuri, now testing Yuri's resolve so he can inherit ultimate power and the 'Spirit of Bronze.'",
+      "vocal_consistency_rule": "Warm mature male baritone-bass, grounded, fatherly, and quietly heroic; contrast sharply with Fox Face by keeping his tone open, affectionate, and firmly encouraging."
+    },
+    "sword_mask": {
+      "cast_id": "sword_mask",
+      "arc_and_relationships": "Spokesperson/leader among the Four Masks in Yuri's Graveyard of the Soul. Taunts Yuri about Malice and Alice's soul-contract, only to cower and grudgingly apologize when Yuri defeats their protector Atman.",
+      "vocal_consistency_rule": "Raspy, theatrical male phantom with a dry, sneering 'ho ho / tsk tsk' cackle; medium-high nasal edge that turns into a pinched, humiliated mumble when defeated in GY_07_0E."
+    },
+    "grail_mask": {
+      "cast_id": "grail_mask",
+      "arc_and_relationships": "One of the Four Masks haunting the Graveyard of the Soul. Revels in explaining how Malice resurrects Fox Face and cruelly taunts Yuri over Alice's sacrifice before panicking after Atman's defeat.",
+      "vocal_consistency_rule": "Creepy, high-pitched, insinuating phantom voice with a breathy 'tee hee / yeh heh' titter; keep delivery slick and taunting until turning frantic in GY_07_0E."
+    },
+    "gold_mask": {
+      "cast_id": "gold_mask",
+      "arc_and_relationships": "One of the Four Masks in the Graveyard of the Soul. Boisterous and grandiose, claiming the Graveyard reflects Yuri's inner darkness and mocking his attachment to Alice until Yuri breaks Atman's contract.",
+      "vocal_consistency_rule": "Booming, chesty bass-baritone phantom with an operatic 'mwa ha ha' laugh; keep weight heavy and pompous, shifting to haughty bluster when cornered."
+    },
+    "staff_mask": {
+      "cast_id": "staff_mask",
+      "arc_and_relationships": "One of the Four Masks in the Graveyard of the Soul. Slyly probes Yuri's suppressed longing for his father and urges him to surrender to death before panicking at Atman's defeat.",
+      "vocal_consistency_rule": "Elderly, wheezing sage-like phantom voice, medium-low and dry with a rattling chuckle; sly and probing rather than booming."
+    },
+    "atman": {
+      "cast_id": "atman",
+      "arc_and_relationships": "Ancient executioner of spirit sacrifice presiding over Alice's soul-contract in GY_05_0E (also voicing Yamaraja's shrine challenge in CH_04_1E and initially heard as Voice of Executioner). Cold, ritualistic, and absolute until stunned by Yuri shattering the contract.",
+      "vocal_consistency_rule": "Deep, resonant, inhumanly calm bass-baritone with cathedral-like authority; zero frantic energy until the moment his ancient contract breaks."
+    },
+    "zhuzhen": {
+      "cast_id": "zhuzhen",
+      "arc_and_relationships": "Veteran Daoist exorcist hired to investigate Zhaoyang Village. Becomes a witty, perceptive mentor figure to Yuri and Alice, deducing the Reverse Seal of Tianfeng, smoking out the Cat Lady, recognizing Alice's Demon Eyes, and warning Yuri about the danger of Fusion before parting ways.",
+      "vocal_consistency_rule": "Wry, seasoned older male, raspy-warm medium baritone with a mischievous chuckle and confident, unhurried storyteller cadence; authoritative when explaining occult lore, playful when teasing Yuri."
+    },
+    "meiyuan": {
+      "cast_id": "meiyuan",
+      "arc_and_relationships": "Flamboyant, eccentric wandering acupuncturist traveling with Zhuzhen. Avoids combat, unapologetically flirts with Yuri while upgrading weapons, and departs once Zhaoyang Village turns too quiet for business.",
+      "vocal_consistency_rule": "Smooth, camp, melodic tenor-baritone with playful theatrical flair, sly purrs, and dramatic sighs; keep delivery charming and cheeky without becoming grating."
+    },
+    "cat_lady": {
+      "cast_id": "cat_lady",
+      "arc_and_relationships": "True monstrous form of Granny Mayor and leader of the animal spirits possessing Zhaoyang Village. Elusive, taunting, and vicious, yet dies revealing tragic grief over having her kittens devoured by starving villagers.",
+      "vocal_consistency_rule": "Shrill, feral, cackling crone with feline hiss and bouncy 'hyuk hyuk' taunts; shifts to choked coughing under Anti-Cat Powder and bitter, broken sorrow in her dying lines."
+    },
+    "mayor_lady": {
+      "cast_id": "mayor_lady",
+      "arc_and_relationships": "The Cat Lady's kindly grandmother disguise in Zhaoyang Village. Welcomes Yuri and Alice with deceptive warmth before dropping her mask to trap them as offerings for Yamaraja.",
+      "vocal_consistency_rule": "Sweet, folksy elderly woman timbre that subtly curdles into sinister, gloating malice—same core voice as Cat Lady, smoothed over with treacherous hospitality."
+    },
+    "yellow_eyed_child": {
+      "cast_id": "yellow_eyed_child",
+      "arc_and_relationships": "One of the cannibalistic goblin children guarding Zhaoyang Village's gate and Mayor's house. Greedily salivates over Alice, lures the pair inside, and tries to sneak a bite while they feign sleep.",
+      "vocal_consistency_rule": "High, bratty, hyperactive child voice with gleeful sing-song cruelty and feral hunger; fast-talking and impulsive."
+    },
+    "red_eyed_child": {
+      "cast_id": "red_eyed_child",
+      "arc_and_relationships": "Partner to Yellow-eyed Child in Zhaoyang Village. Equally eager to eat Alice, cowardly toward Granny Mayor, and vicious when cornered.",
+      "vocal_consistency_rule": "Slightly lower, sneakier child voice than Yellow-eyed Child, whispery and greedy with shrill panic when caught."
+    },
+    "narrator": {
+      "cast_id": "narrator",
+      "arc_and_relationships": "Disembodied observer voicing tombstone inscriptions, emotional surges from Yuri's soul seals, and gruesome environmental discoveries across the Graveyard and Zhaoyang Village.",
+      "vocal_consistency_rule": "Neutral, dark, atmospheric literary baritone-alto; measured, objective, and eerie, never overacting the visceral emotions it describes."
+    }
+  },
+  "map_contexts": {
+    "TT_03_0E": {
+      "map": "TT_03_0E",
+      "preceding_context": "Yuri has boarded the moving Manchurian military train following the voice in his head and pursued the man who slaughtered the Japanese guards.",
+      "scene_summary": "Inside the speeding train car, Yuri looks up and spots his target escaping toward the roof or upper passage.",
+      "emotional_arc": "Sudden, sharp alertness—quick burst of surprise and pursuit.",
+      "speaker_dynamics": "Yuri calling out to himself or after Bacon/Albert above him."
+    },
+    "TT_05_0E": {
+      "map": "TT_05_0E",
+      "preceding_context": "Yuri chased the mysterious Western warlock onto the train's salon car/roof after Alice's abduction attempt.",
+      "scene_summary": "Yuri confronts Albert Simon (posing as Roger Bacon). They clash violently; Yuri is struck down briefly before unleashing an unexpected Harmonixer transformation that shocks Bacon.",
+      "emotional_arc": "Taunting standoff -> fierce physical clash and pain -> sudden awe and shock as Yuri's power erupts.",
+      "speaker_dynamics": "Bacon condescendingly dismisses Yuri as a 'persistent little rat' and 'foul monster,' while Yuri trades cocky defiance ('pops') before roaring in agony and turning the tables."
+    },
+    "TT_06_0E": {
+      "map": "TT_06_0E",
+      "preceding_context": "Yuri and Alice have leaped/escaped from the train, leaving behind a car full of butchered Japanese soldiers.",
+      "scene_summary": "Lt. Col. Kawashima boards the blood-soaked train car with Privates Mishima and Fujii to inspect the carnage, gather witness accounts of a Western gentleman and a wiry youth, order troops to Fengtian, and plot to capture Alice for herself.",
+      "emotional_arc": "Chilling, sardonic amusement -> cold disgust at her dead soldiers -> intrigued ambition and predatory resolve.",
+      "speaker_dynamics": "Kawashima dominates terrified Mishima and dutiful Fujii with icy sarcasm, masking her ruthless political rivalry against the 'wizened old demon in Shanghai' and her own father."
+    },
+    "HG_00_0E": {
+      "map": "HG_00_0E",
+      "preceding_context": "After escaping the train, Yuri dragged the unconscious Alice into the Manchurian countryside.",
+      "scene_summary": "Alice wakes up beside Yuri on the roadside. Yuri teases her with crude flirting, startling her into panicking and bolting down the dangerous path; Koudelka's telepathic voice then strikes Yuri's mind, ordering him to protect Alice.",
+      "emotional_arc": "Cocky, teasing banter -> terrified panic and flight -> agonizing psychic intrusion -> begrudging acceptance.",
+      "speaker_dynamics": "Yuri jokes inappropriately at a panicked stranger; Alice recoils in trauma and fear; Koudelka's fractured telepathic voice overrides Yuri's willpower."
+    },
+    "HG_01_0N": {
+      "map": "HG_01_0N",
+      "preceding_context": "Alice ran blindly down the dark wilderness trail away from Yuri.",
+      "scene_summary": "Alice shrieks in terror at a broken river crossing or lurking danger, and Yuri assesses that the path is impassable.",
+      "emotional_arc": "Sharp spike of terror -> blunt, grounded assessment.",
+      "speaker_dynamics": "Alice reacting in panic; Yuri speaking dryly to himself or toward her."
+    },
+    "HG_02_0N": {
+      "map": "HG_02_0N",
+      "preceding_context": "Unable to cross the river directly, Yuri and Alice examine the old sluice gates along the riverbank.",
+      "scene_summary": "Yuri searches for a usable crank handle, struggles hilariously with rusted machinery, and finally lets Alice step in to help open the sluice gate so they can cross.",
+      "emotional_arc": "Frustrated trial-and-error -> comic straining and cursing -> mild embarrassment and teamwork.",
+      "speaker_dynamics": "Yuri tries to act tough and take credit for Alice's idea, getting flustered when Alice succeeds smoothly where he strained."
+    },
+    "HG_02_1E": {
+      "map": "HG_02_1E",
+      "preceding_context": "Yuri and Alice successfully operated the sluice gate to lower the river.",
+      "scene_summary": "Watching the water slowly drain away, Yuri suggests they rest nearby while Alice cautiously agrees.",
+      "emotional_arc": "Quiet relief -> tentative, weary calm.",
+      "speaker_dynamics": "Yuri taking casual lead; Alice still shy and hesitant around him."
+    },
+    "HG_03_0E": {
+      "map": "HG_03_0E",
+      "preceding_context": "Crossing past the drained river, the pair trek further through the night.",
+      "scene_summary": "Yuri spots the welcoming lights of a village ahead, only for Koudelka's voice to warn of the 'Guardian of Purgatory' and a 'man-eater's trap.' Yuri lashes out in pain, while Alice calmly reveals she heard the voice too and trusts its intent.",
+      "emotional_arc": "Hopeful relief -> violent psychic pain and rage -> eerie revelation and mutual curiosity.",
+      "speaker_dynamics": "Yuri bristles at feeling like a 'marionette'; Alice gently calms the tension, subtly displaying her medium sensitivity without panic."
+    },
+    "HG_04_0E": {
+      "map": "HG_04_0E",
+      "preceding_context": "Earlier when Alice fled into the monster-infested wilds and collapsed (or after a monster ambush), Yuri rescues her.",
+      "scene_summary": "Yuri finds Alice passed out on the ground, nudges her awake with cheeky bravado, explains the telepathic voice forcing him to guard her, and they formally introduce themselves as Yuri and Alice Elliot.",
+      "emotional_arc": "Playful mischief -> exasperated scolding -> candid curiosity and warm first rapport.",
+      "speaker_dynamics": "Yuri hides genuine concern behind swagger and teasing; Alice slowly warms up, dropping her guard enough to share her full name and hint at her psychic nature."
+    },
+    "HG_05_0N": {
+      "map": "HG_05_0N",
+      "preceding_context": "Exhausted from the wilderness trek, Alice and Yuri stop to rest while waiting for the path/water.",
+      "scene_summary": "Alice falls asleep murmuring for her father. Yuri grows drowsy and is ambushed in a waking nightmare by Fox Face—wearing his father's visage—who warns that the souls of slain monsters and Alice's power opening the darkness will allow him to devour Yuri.",
+      "emotional_arc": "Restless domestic quiet -> sudden dread and horror -> desperate defiance against overwhelming terror.",
+      "speaker_dynamics": "Yuri grumbles over sleeping Alice, then faces Fox Face alone in terror; Fox Face speaks with sickening familiarity as 'Father,' weaponizing Yuri's guilt and Alice's latent power."
+    },
+    "HG_05_1E": {
+      "map": "HG_05_1E",
+      "preceding_context": "Yuri screamed inside his nightmare confrontation with Fox Face.",
+      "scene_summary": "Alice frantically shakes Yuri awake from his nightmare. Shaken by his father's return and 'Malice,' Yuri brushes off Alice's concern and urges them to move on.",
+      "emotional_arc": "Frantic worry -> lingering shock and guarded defensiveness -> forced composure.",
+      "speaker_dynamics": "Alice shows genuine compassion; Yuri shuts her out defensively with gruff dismissal to hide his trauma."
+    },
+    "GY_00_0E": {
+      "map": "GY_00_0E",
+      "preceding_context": "Yuri enters his inner mental landscape, the Graveyard of the Soul, triggered by his accumulated Malice and psychic shock.",
+      "scene_summary": "Yuri examines a locked gate, mysterious tombstones bearing Atman's and Alice Elliot's names, and six elemental Soul Seals pulsing with shifting human emotions.",
+      "emotional_arc": "Startled confusion -> brooding, eerie contemplation as conflicting impulses wash over him.",
+      "speaker_dynamics": "Yuri mutters in disbelief while the disembodied Narrator voices the tombstones' inscriptions and surges of compassion, guilt, wrath, and regret."
+    },
+    "GY_01_0E": {
+      "map": "GY_01_0E",
+      "preceding_context": "Yuri explores deeper into the Graveyard of the Soul toward the inner sanctum.",
+      "scene_summary": "The Four Masks (Sword, Grail, Gold, and Staff) float before a barrier, cackling and demanding if Yuri has come to quiet the Malice or turning him away early.",
+      "emotional_arc": "Mocking, ritualistic menace.",
+      "speaker_dynamics": "The Four Masks speak in creepy unison/rotation as taunting gatekeepers addressing Yuri."
+    },
+    "GY_02_0E": {
+      "map": "GY_02_0E",
+      "preceding_context": "Following his collapse after Fox Face's ambush (HG_05_0N), Yuri falls unconscious into his recurring childhood nightmare.",
+      "scene_summary": "Hearing Alice's distant voice begging him to wake up, Yuri realizes he is trapped inside the nightmare graveyard. He grouses about Alice not thanking him properly, inspects the glowing Earth Seal tombstone, and absorbs a new fusion spirit.",
+      "emotional_arc": "Disoriented panic -> self-deprecating comedic whining -> sudden dread -> fierce surge of fusion power.",
+      "speaker_dynamics": "Alice calls desperately from the waking world while Yuri talks to himself to keep his nerve up, aided by Narrator prompts."
+    },
+    "GY_03_0E": {
+      "map": "GY_03_0E",
+      "preceding_context": "Yuri crosses past the Four Masks to purge his accumulated Malice (spanning both his initial confrontation and a later return after Alice's curse takes hold).",
+      "scene_summary": "First, the Four Masks reveal the Graveyard is Yuri's own darkness, goad him about his dead father and Fox Face, and force him to fight a Malice manifestation. Later, they gloat that Alice offered her own soul to take Yuri's curse, driving Yuri into a fury.",
+      "emotional_arc": "Cocky defiance -> stung fury over his parents -> triumphant battle -> later horrified rage as he vows to save Alice.",
+      "speaker_dynamics": "The Four Masks needle Yuri's deepest insecurities as a tag-team chorus; Yuri shifts from trash-talker to genuinely enraged protector."
+    },
+    "GY_04_0E": {
+      "map": "GY_04_0E",
+      "preceding_context": "Deep inside the Graveyard of the Soul at a nostalgic childhood sunset.",
+      "scene_summary": "Yuri reunites with the spirit of his late father, Colonel Hyuga, who reveals he sealed the god Seraphic Radiance inside himself to protect Yuri and challenges his son to defeat him and claim the ultimate soul and the 'Spirit of Bronze.'",
+      "emotional_arc": "Wistful shock -> tense, reverent resolve -> bittersweet triumph and tearful farewell.",
+      "speaker_dynamics": "Loving, respectful father-and-son bond; Colonel Hyuga speaks with calm pride and courage, while Yuri drops all his tough-guy armor to speak sincerely as a son."
+    },
+    "GY_05_0E": {
+      "map": "GY_05_0E",
+      "preceding_context": "The Four Masks' curse has dragged Alice's soul into Atman's execution chamber in the depths of the Dark Side.",
+      "scene_summary": "Atman (initially heard as Voice of Executioner) taunts Alice that no one will rescue her as she willingly accepts death for Yuri's sake—only for Yuri to smash through the door, declare Alice his woman, defeat Atman, and shatter the soul contract.",
+      "emotional_arc": "Cold, hopeless solemnity -> explosive, defiant rescue -> tender, protective relief.",
+      "speaker_dynamics": "Atman tries to intimidate Alice into despair; Alice remains quietly brave; Yuri crashes in with fierce, romantic devotion ('She's my woman') and silences Alice's guilt."
+    },
+    "GY_06_0E": {
+      "map": "GY_06_0E",
+      "preceding_context": "Both Alice and Yuri are drawn together into the Graveyard of the Soul during the climax of her curse/memories.",
+      "scene_summary": "Alice feels the crushing dread of the recurring dream and discovers her own tombstone, while Yuri touches the six elemental Soul Seals and relives inner reflections of how Alice won his heart.",
+      "emotional_arc": "Suffocating dread -> quiet, nostalgic tenderness -> chilling shock at Alice's grave.",
+      "speaker_dynamics": "Alice voices her growing weariness and fear; Yuri's internal voice via the seals softens from annoyance to quiet affection and resolve to protect her."
+    },
+    "GY_07_0E": {
+      "map": "GY_07_0E",
+      "preceding_context": "Covering both the moment the Masks banish Alice to Atman and the immediate aftermath of Yuri defeating Atman in GY_05_0E.",
+      "scene_summary": "After mocking Alice's fate, the Four Masks are terrified when Yuri marches back out victorious. Yuri gleefully corners Sword Mask and bullies him into muttering an apology before walking out.",
+      "emotional_arc": "Cruel gloating -> sudden cowardice and panic -> smug, comedic dominance by Yuri.",
+      "speaker_dynamics": "Tables completely turned: the once-dreaded Four Masks cower and pass blame while Yuri toys with them like schoolyard bullies."
+    },
+    "CH_00_0N": {
+      "map": "CH_00_0N",
+      "preceding_context": "Yuri and Alice reach the gates of Zhaoyang Village at night, ignoring Koudelka's cryptic warning (and also includes the end-of-chapter farewell after escaping the village).",
+      "scene_summary": "At the locked village gate, two creepy kids—Yellow-eyed Child and Red-eyed Child—refuse entry while salivating over Alice. (Also houses shared Cat Lady pursuit lines and the post-climax scene where Zhuzhen parts ways, musing that a single thread connects them all.)",
+      "emotional_arc": "Weary anticipation -> startled annoyance and creeping unease -> (later) warm, philosophical farewell.",
+      "speaker_dynamics": "Yuri snaps at the eerie children; the children whisper excitedly about eating Alice; later Zhuzhen, Yuri, and Alice share easy camaraderie."
+    },
+    "CH_00_1N": {
+      "map": "CH_00_1N",
+      "preceding_context": "After initially barring the gate at night, the children change their tune under orders.",
+      "scene_summary": "The Red-eyed and Yellow-eyed Children gleefully invite Alice and Yuri inside the village, rushing off to alert Granny Mayor that they caught a 'girl' for dinner (plus shared Cat Lady pursuit strings).",
+      "emotional_arc": "Deceptive sweetness masking manic, hungry excitement.",
+      "speaker_dynamics": "Alice politely thanks them, unaware they are eagerly herding her to Granny Mayor like livestock."
+    },
+    "CH_00_2E": {
+      "map": "CH_00_2E",
+      "preceding_context": "Having entered Zhaoyang Village and sensed something terribly wrong, Yuri and Alice attempt to leave back through the gate.",
+      "scene_summary": "The gate is locked by the Reverse Seal of Tianfeng. They meet Daoist exorcist Master Zhuzhen and flirty acupuncturist Meiyuan, who are also trapped; Zhuzhen deduces Dehuai's mark and joins them to defeat the seal's keeper while Meiyuan stays behind to offer weapon upgrades.",
+      "emotional_arc": "Sudden claustrophobic shock -> comical culture-clash banter -> focused investigative determination.",
+      "speaker_dynamics": "Zhuzhen acts as theatrical, knowledgeable elder; Meiyuan flirts shamelessly with 'handsome' Yuri; Yuri plays the exasperated straight man while Alice stays observant."
+    },
+    "CH_01_0N": {
+      "map": "CH_01_0N",
+      "preceding_context": "Yuri and Alice explore the foggy streets of Zhaoyang Village at night.",
+      "scene_summary": "Creepy villagers drop increasingly disturbing hints about cannibalism, devouring babies, and craving 'juicy' women. (Also contains post-seal lines where the Lost Peddler thanks them once peace returns, plus shared Cat Lady chase lines.)",
+      "emotional_arc": "Unsettling small-town oddity -> sickening grotesque dread -> (post-seal) sincere relief and gratitude.",
+      "speaker_dynamics": "Villagers speak in glazed, hungry riddles to the horrified outsiders; Lost Peddler stays grounded and grateful after the curse lifts."
+    },
+    "CH_01_1E": {
+      "map": "CH_01_1E",
+      "preceding_context": "Searching Zhaoyang Village's buildings for clues and tools to break the seal.",
+      "scene_summary": "Yuri discovers a blood-stained metal vessel inside a house (alongside shared Cat Lady chase lines).",
+      "emotional_arc": "Tense exploration and grim suspicion.",
+      "speaker_dynamics": "Yuri muttering an uneasy observation to himself."
+    },
+    "CH_02_0N": {
+      "map": "CH_02_0N",
+      "preceding_context": "Yuri and Alice move deeper into Zhaoyang Village's market and square.",
+      "scene_summary": "They encounter a woman warbling a gruesome skin-peeling song, a sinister fish seller, and a nervous Lost Peddler, before the creepy children coax Alice toward the Mayor's house. (Includes post-seal townsman thanks and shared Cat Lady chase lines.)",
+      "emotional_arc": "Macabre absurdity -> nervous merchant banter -> deceptive childlike lure -> (post-seal) warm gratitude.",
+      "speaker_dynamics": "The cannibal townsfolk barely hide their grisly appetites; the Lost Peddler nervously distances himself while still hustling sales."
+    },
+    "CH_02_1E": {
+      "map": "CH_02_1E",
+      "preceding_context": "The village's illusion shatters after the Mayor's trap is sprung, revealing Zhaoyang Village's true state.",
+      "scene_summary": "Alice and Yuri gasp at a literal sea of blood where demons devoured the humans. The terrified Lost Peddler credits his wife's charm for surviving and hints where to find a metal vessel and torches (plus shared Cat Lady chase lines).",
+      "emotional_arc": "Shocked revulsion -> cautious vigilance -> comic merchant panic.",
+      "speaker_dynamics": "Alice is horrified; Yuri shifts into grim monster-hunter mode; the Peddler clings to business instincts through sheer panic."
+    },
+    "CH_03_0N": {
+      "map": "CH_03_0N",
+      "preceding_context": "Following the children's invitation, Yuri and Alice enter the Mayor's house seeking food and shelter.",
+      "scene_summary": "Mayor Lady greets them warmly before letting slip she plans to feed them to Yamaraja. Trapped in a room guarded by the children, Yuri and Alice pretend to sleep, ambushing the greedy Red-eyed and Yellow-eyed Children when they sneak in for a taste (plus shared Cat Lady lines).",
+      "emotional_arc": "False hospitality -> chilling reveal -> cool-headed bluff -> chaotic ambush.",
+      "speaker_dynamics": "Mayor Lady drops her sweet-granny act into brazen cannibalism; Yuri stays remarkably nonchalant to calm panicked Alice, then mocks the goblin kids right back."
+    },
+    "CH_03_1E": {
+      "map": "CH_03_1E",
+      "preceding_context": "Yuri and Alice defeated the goblin children in the Mayor's house and heard the townsfolk dropping their disguises outside.",
+      "scene_summary": "Zhuzhen confronts Cat Lady (Granny Mayor's true form), who vanishes; Zhuzhen explains how to smoke her out by burning Anti-Cat Powder in a metal vessel with a torch. Yuri smokes her out and defeats her, and Cat Lady dies grieving her devoured kittens, leaving everything to Yamaraja.",
+      "emotional_arc": "Frantic pursuit -> clever occult problem-solving -> fierce battle -> unexpectedly tragic, bitter death -> urgent transition to the shrine.",
+      "speaker_dynamics": "Zhuzhen serves as tactical mastermind; Yuri grouses over the stinky catnip-dye smoke; Cat Lady rejects Zhuzhen's pity in her final breath."
+    },
+    "CH_04_0N": {
+      "map": "CH_04_0N",
+      "preceding_context": "Exploring the path toward Zhaoyang Village's shrine and confronting Mayor Lady.",
+      "scene_summary": "Alice and Yuri discover piles of human bones. A Vacant-eyed Old Man boasts that the Black Tortoise God vanished six months ago, freeing spirits under Yamaraja to wear human flesh. Mayor Lady guards the shrine behind a wriggling bone-fence of malice, sheds her disguise as Cat Lady, and teleports into hiding.",
+      "emotional_arc": "Horrified discovery -> sinister lore exposition -> defiant confrontation -> frustrated pursuit.",
+      "speaker_dynamics": "Yuri keeps Alice calm with dark humor ('I'll protect you'); the Old Man and Mayor Lady gloat smugly before Cat Lady flees like a coward."
+    },
+    "CH_04_1E": {
+      "map": "CH_04_1E",
+      "preceding_context": "Having defeated the Cat Lady and broken the bone fence, Yuri, Alice, and Zhuzhen reach the village shrine.",
+      "scene_summary": "Yamaraja (voiced via Atman) challenges them and is defeated, breaking the village seal. Afterwards, Alice connects the plot to Roger Bacon and senses deep malice; Zhuzhen warns her to hide her 'Demon Eyes' and cautions Yuri that Fusion is a dangerous double-edged sword.",
+      "emotional_arc": "Climactic battle tension -> victorious swagger -> thoughtful occult mystery -> ominous foreboding.",
+      "speaker_dynamics": "Zhuzhen deflates Yuri's boast about killing 'Roger Bacon' and assumes a solemn, protective mentor tone toward both young misfits, hinting at Yuri's father."
+    },
+    "CH_05_0E": {
+      "map": "CH_05_0E",
+      "preceding_context": "The curse on Zhaoyang Village has been lifted after Yamaraja's defeat.",
+      "scene_summary": "Meiyuan laments that business is dead and bids the group farewell; Zhuzhen defends Meiyuan's skill while Yuri shudders at being touched by him and Alice finds him sweet (also contains shared Cat Lady lines).",
+      "emotional_arc": "Lighthearted, breezy comedic epilogue.",
+      "speaker_dynamics": "Meiyuan departs dramatically; Zhuzhen and Alice playfully tease squeamish Yuri."
+    }
+  }
+}

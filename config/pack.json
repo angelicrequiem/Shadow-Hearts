@@ -1,0 +1,40 @@
+{
+  "project": "Shadow Hearts (2001) AI Voice Mod",
+  "disc_dir": "C:\\Recomp Library\\shadow-hearts-nocturne\\games\\sh1\\disc_files\\layer0",
+  "iso_path": "H:\\LaunchBox\\Games\\Sony Playstation 2\\Shadow Hearts (USA).iso",
+  "nocturne_dir": "C:\\Recomp Library\\shadow-hearts-nocturne",
+  "install_dir": "C:\\Recomp Library\\shadow-hearts-nocturne\\games\\sh1\\mods\\voices",
+  "tts": {
+    "model": "gemini-3.8-flash-tts",
+    "fast_model": "gemini-3.8-flash-lite-tts",
+    "mp3_bitrate": 128,
+    "max_retries": 4
+  },
+  "director": {
+    "model": "gemini-4-hydrogen",
+    "fast_model": "gemini-4-hydrogen",
+    "batch_size": 35
+  },
+  "slices": {
+    "opening_slice": {
+      "description": "Opening chapter: Trans-Siberian Express, Plains, Graveyard, Kawashima investigation, and Zhaoyang Village",
+      "prefixes": ["TT", "HG", "GY", "CH"],
+      "include_ebattle": false
+    },
+    "opening_train_plains": {
+      "description": "Quick smoke-test slice: Trans-Siberian Express & Plains intro scenes",
+      "prefixes": ["TT", "HG"],
+      "include_ebattle": false
+    },
+    "asia_act1": {
+      "description": "Full Asia chapter (Train, Plains, Graveyard, Zhaoyang, Fengtian, Dalian, Shanghai, Temple Ruins, Kuihai Tower)",
+      "prefixes": ["TT", "HG", "GY", "CH", "HT", "TR", "MK", "SH", "TS", "ZH", "ZA", "ZB", "ZC", "KL", "KG"],
+      "include_ebattle": true
+    },
+    "full_game": {
+      "description": "Complete Shadow Hearts (2001) — all 450 MPS maps plus EBATTLE.K2S",
+      "prefixes": null,
+      "include_ebattle": true
+    }
+  }
+}

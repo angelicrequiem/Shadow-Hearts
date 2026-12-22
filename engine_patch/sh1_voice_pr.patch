@@ -1,0 +1,219 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e8b037b..3bd46dd 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1016,6 +1016,7 @@ if(NOT EMSCRIPTEN)
+             host/achievements.cpp
+             host/ui_draw.cpp
+             host/debug_hud.cpp
++            host/sh1_voice.cpp
+             ${NOCTURNE_FMV_PLAYER_SRC})
+         target_compile_definitions(nfg_ps2 PRIVATE PS2_WINDOW PS2_DYNAMIC_GAME_DLL=1)
+         target_link_libraries(nfg_ps2 PRIVATE ps2runtime SDL2::SDL2)
+diff --git a/host/keymap.cpp b/host/keymap.cpp
+index 75327bd..86b8dce 100644
+--- a/host/keymap.cpp
++++ b/host/keymap.cpp
+@@ -513,6 +513,12 @@ void parse(const std::string &text, Config &config, std::vector<std::string> &pr
+         if (name == "chimevolume") { config.chime_volume = std::clamp(std::atoi(value.c_str()), 0, 100); continue; }
+         if (name == "bgmvolume") { config.bgm_volume = std::clamp(std::atoi(value.c_str()), 0, 100); continue; }
+         if (name == "sfxvolume") { config.sfx_volume = std::clamp(std::atoi(value.c_str()), 0, 100); continue; }
++        if (name == "voicemod") {
++            const std::string v = squash(value);
++            config.voice_mod = (v == "off" || v == "no" || v == "0" || v == "false") ? 0 : 1;
++            continue;
++        }
++        if (name == "voicevolume") { config.voice_volume = std::clamp(std::atoi(value.c_str()), 25, 150); continue; }
+         if (name == "saveslot") { config.save_slot = std::clamp(std::atoi(value.c_str()), 0, 9); continue; }
+         if (name == "slotpickeronquickkey") {
+             const std::string v = squash(value);
+diff --git a/host/keymap.hpp b/host/keymap.hpp
+index c5f5008..12a88d6 100644
+--- a/host/keymap.hpp
++++ b/host/keymap.hpp
+@@ -97,6 +97,8 @@ struct Config {
+     int chime_volume = 100;    // 0 .. 100
+     int bgm_volume = 100;      // 0 .. 100 (SPU2 Core 0 music/voices)
+     int sfx_volume = 100;      // 0 .. 100 (SPU2 Core 1 sound effects)
++    int voice_mod = 1;         // SH1 AI Voice Mod: 1 = on, 0 = off
++    int voice_volume = 100;    // SH1 AI Voice Mod volume: 25 .. 150
+     // Phase 2: Save State Slots (0..9), GPU Tile Binning, and Depth-Aware Post-Processing
+     int save_slot = 0;               // 0 .. 9
+     int slot_picker_on_quickkey = 0; // 0 = instant F5/F8 on active slot, 1 = F5/F8 opens Slot 0-9 Picker
+diff --git a/host/quickmenu.cpp b/host/quickmenu.cpp
+index e18e069..2168720 100644
+--- a/host/quickmenu.cpp
++++ b/host/quickmenu.cpp
+@@ -60,11 +60,11 @@ constexpr Command kPacksCmds[kPacksEntries] = {
+     Command::hd_textures, Command::hd_fmv, Command::tex_dump, Command::fmv_dump, Command::reload_packs, Command::none
+ };
+ 
+-// Settings > Audio Tab (8 items + Back = 9)
+-constexpr int kAudEntries = 9;
++// Settings > Audio Tab (10 items + Back = 11 on PS2; 9 on PS1)
++constexpr int kAudEntries = 11;
+ constexpr Command kAudCmds[kAudEntries] = {
+     Command::master_volume, Command::volume_boost, Command::mute, Command::audio_device, Command::audio_stretch, Command::chime_volume,
+-    Command::bgm_volume, Command::sfx_volume, Command::none
++    Command::bgm_volume, Command::sfx_volume, Command::voice_mod, Command::voice_volume, Command::none
+ };
+ 
+ // Settings > Controls & Co-op Tab (9 core + 11 Wave E Co-op + Back = 21; Numpad 0-9 / Shift+Numpad 0-9 handle save/load directly)
+@@ -229,6 +229,7 @@ int tab_entry_count(SettingsTab t, bool beta_on = true, ConsoleProfile prof = Co
+         if (!beta_on && is_beta_command(arr[i])) continue;
+         if (!supports_60fps && arr[i] == Command::gameplay_60fps) continue;
+         if (!supports_ring_hud && (arr[i] == Command::ring_hud || arr[i] == Command::strict_ring)) continue;
++        if (prof == ConsoleProfile::ps1 && (arr[i] == Command::voice_mod || arr[i] == Command::voice_volume)) continue;
+         ++n;
+     }
+     return n;
+@@ -244,6 +245,7 @@ Command tab_cmd_at(SettingsTab t, int idx, bool beta_on = true, ConsoleProfile p
+         if (!beta_on && is_beta_command(arr[i])) continue;
+         if (!supports_60fps && arr[i] == Command::gameplay_60fps) continue;
+         if (!supports_ring_hud && (arr[i] == Command::ring_hud || arr[i] == Command::strict_ring)) continue;
++        if (prof == ConsoleProfile::ps1 && (arr[i] == Command::voice_mod || arr[i] == Command::voice_volume)) continue;
+         if (k++ == idx) return arr[i];
+     }
+     return Command::none;
+@@ -435,7 +437,7 @@ bool is_side_command(Command c) {
+     case Command::hd_textures: case Command::hd_fmv: case Command::tex_dump: case Command::fmv_dump:
+     case Command::fullscreen: case Command::perf_hud: case Command::ring_hud: case Command::strict_ring: case Command::title_perf:
+     case Command::master_volume: case Command::volume_boost: case Command::mute: case Command::audio_device: case Command::audio_stretch:
+-    case Command::chime_volume: case Command::bgm_volume: case Command::sfx_volume:
++    case Command::chime_volume: case Command::bgm_volume: case Command::sfx_volume: case Command::voice_mod: case Command::voice_volume:
+     case Command::fast_disc: case Command::switch_disc: case Command::autosave: case Command::turbo_speed: case Command::turbo_loads: case Command::low_latency: case Command::turbo_ring_pause:
+     case Command::coop_slot_1: case Command::coop_slot_2: case Command::coop_slot_3: case Command::coop_slot_4:
+     case Command::coop_auto_turn: case Command::coop_relay_combos: case Command::coop_hud_toggle:
+@@ -1134,6 +1136,19 @@ SettingRowInfo describe_setting_row(SettingsTab tab, int i, const Values &v, boo
+             r.help = is_ps1 ? "Independent volume control for PS1 SPU1 sound effects and menu audio."
+                             : "Independent volume control for Judgment Ring hits, spells, and menu SFX.";
+             return r;
++        case Command::voice_mod:
++            r.label = "Voice Mod (SH1)";
++            r.kind = WidgetKind::toggle;
++            r.toggle_on = v.voice_mod;
++            r.help = "Enables AI voice acting clips from games/sh1/mods/voices/ with automatic BGM ducking.";
++            return r;
++        case Command::voice_volume:
++            r.label = "Voice Mod Volume";
++            r.kind = WidgetKind::slider;
++            r.slider_ratio = std::clamp(static_cast<float>(v.voice_volume - 25) / 125.0f, 0.0f, 1.0f);
++            r.value = std::to_string(v.voice_volume) + "%";
++            r.help = "Playback volume for Shadow Hearts AI voice clips (25% to 150%).";
++            return r;
+         default:
+             return r;
+         }
+diff --git a/host/quickmenu.hpp b/host/quickmenu.hpp
+index 0662d5e..5c42a62 100644
+--- a/host/quickmenu.hpp
++++ b/host/quickmenu.hpp
+@@ -37,7 +37,7 @@ enum class Command {
+     hd_textures, hd_fmv, tex_dump, fmv_dump, reload_packs,
+     fullscreen, perf_hud, ring_hud, strict_ring, title_perf, reset_graphics,
+     // Audio Tab
+-    master_volume, volume_boost, mute, audio_device, audio_stretch, chime_volume, bgm_volume, sfx_volume,
++    master_volume, volume_boost, mute, audio_device, audio_stretch, chime_volume, bgm_volume, sfx_volume, voice_mod, voice_volume,
+     // Controls Tab & Keys Page
+     fast_disc, switch_disc, autosave, turbo_speed, turbo_loads, low_latency, turbo_ring_pause, keys, change_keys, key_edit, key_defaults,
+     // Wave E: Live Co-op Controls
+@@ -153,6 +153,8 @@ struct Values {
+     int chime_volume = 100;
+     int bgm_volume = 100;
+     int sfx_volume = 100;
++    bool voice_mod = true;
++    int voice_volume = 100;
+ 
+     // Keys page
+     struct KeyRow {
+diff --git a/host/window.cpp b/host/window.cpp
+index f8b6a3c..17e27e7 100644
+--- a/host/window.cpp
++++ b/host/window.cpp
+@@ -17,6 +17,7 @@
+ #include "ring_detect.hpp"
+ #include "stick_map.hpp"
+ #include "turbo_load.hpp"
++#include "sh1_voice.hpp"
+ 
+ #include "ps2/disc.hpp"
+ #include "ps2/memory.hpp"
+@@ -740,6 +741,8 @@ void load_keys() {
+     g_chime_vol.store(std::clamp(config.chime_volume, 0, 100), std::memory_order_relaxed);
+     g_bgm_vol = std::clamp(config.bgm_volume, 0, 100);
+     g_sfx_vol = std::clamp(config.sfx_volume, 0, 100);
++    sh1_voice::set_enabled(config.voice_mod != 0);
++    sh1_voice::set_volume(std::clamp(config.voice_volume, 25, 150));
+     g_save_slot = (ps2::g_options.initial_save_slot >= 0) ? std::clamp(ps2::g_options.initial_save_slot, 0, 9) : std::clamp(config.save_slot, 0, 9);
+     ps2::quick_set_active_slot(g_save_slot);
+     g_fast_disc = config.fast_disc != 0;
+@@ -2260,6 +2263,8 @@ void menu_paint(bool show_again) {
+         v.chime_volume = g_chime_vol.load(std::memory_order_relaxed);
+         v.bgm_volume = g_bgm_vol;
+         v.sfx_volume = g_sfx_vol;
++        v.voice_mod = sh1_voice::is_enabled();
++        v.voice_volume = sh1_voice::get_volume();
+ 
+         if (g_menu.on_keys_page()) {
+             for (int a = 0; a < keymap::kChangeableCount; ++a) v.key_rows.push_back({keymap::action_label(a), keymap::keys_text(g_keys, a)});
+@@ -2751,6 +2756,7 @@ void poll_achievements_emulation() {
+                 }
+             }
+         }
++        sh1_voice::on_frame(ps2::g_ram, ps2::kRamSize);
+         if (g_cheat_engine.active_cheat_count() > 0) {
+             g_cheat_engine.set_coop_paused(g_coop.active());
+             const bool boot_pass = !g_cheat_engine_boot_done;
+@@ -4457,6 +4463,20 @@ void menu_command(quickmenu::Command c, int step, bool from_choose = false) {
+         apply_audio_settings();
+         save_setting("sfx_volume", std::to_string(g_sfx_vol), "sound effects volume");
+         break;
++    case Command::voice_mod: {
++        const bool on = !sh1_voice::is_enabled();
++        sh1_voice::set_enabled(on);
++        g_keys.voice_mod = on ? 1 : 0;
++        save_setting("voice_mod", on ? "on" : "off", "SH1 voice mod");
++        break;
++    }
++    case Command::voice_volume: {
++        const int nv = std::clamp(sh1_voice::get_volume() + step * 5, 25, 150);
++        sh1_voice::set_volume(nv);
++        g_keys.voice_volume = nv;
++        save_setting("voice_volume", std::to_string(nv), "SH1 voice mod volume");
++        break;
++    }
+     case Command::change_keys: g_key_note.clear(); break;  // (the menu has switched to its keys page)
+     case Command::key_edit: g_key_note.clear(); break;     // (the highlighted line waits for a key now)
+     case Command::key_defaults: {
+@@ -6154,6 +6174,7 @@ void mix_beep(std::int16_t *samples, std::size_t frames) {
+     if (const int kind = g_beep_request.exchange(0, std::memory_order_relaxed)) {
+         g_ui_chimes.trigger_raw(kind);
+     }
++    sh1_voice::mix(samples, frames, g_muted, static_cast<float>(g_master_vol) / 100.0f);
+     g_ui_chimes.mix(samples, frames);
+ }
+ 
+@@ -6302,6 +6323,7 @@ bool open_window(bool fullscreen) {
+         g_achievements.select_game(ach_game);
+         g_achievements.load(ps2::quick_folder("achievements.json"));
+     }
++    sh1_voice::init(ps2::quick_folder("mods/voices"));
+     // The inner resolution: PS2_SCALE when it is set, else the 'scale' line of keys.ini (the quick menu writes it), else 1. It is read
+     // when the graphics start (run_window, after this), so setting it here is in time.
+     g_scale_locked = !ps2::os::env("PS2_SCALE").empty();
+@@ -6654,6 +6676,7 @@ int run_window(const std::function<int()> &emulate) {
+         // Windows marks the window "not responding" and ends the program when it is clicked (ee_live.cpp, while_pumping).
+         ps2::g_options.keep_alive = [] { poll(); };
+         const int result = emulate();
++        sh1_voice::shutdown();
+         fmvplayer::shutdown();
+         g_achievements.flush();
+         screenshot::wait_pending();
+@@ -6748,6 +6771,7 @@ int run_window(const std::function<int()> &emulate) {
+         g_coop.drain_memcard_mirror(2500);
+         g_coop.stop();
+     }
++    sh1_voice::shutdown();
+     finish_audio();
+ #ifdef __APPLE__
+     destroy_metal_view();

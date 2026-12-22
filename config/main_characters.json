@@ -1,0 +1,98 @@
+{
+  "project": "Shadow Hearts (2001)",
+  "era_and_tone": "1913 gothic occult horror meets irreverent pulp noir; grounded, gritty, period-authentic cadences without modern commercial polish",
+  "voice_casting": {
+    "playable_characters": {
+      "Yuri Hyuga": {
+        "role": "Harmonixer / Antihero",
+        "gender": "Male",
+        "age_range": "Mid-20s (24)",
+        "pitch": "Mid-low baritone (drops into a darker chest register during Harmonixer fusions)",
+        "timbre": "Raspy, slightly gravelly, rough-edged with an audible smirk",
+        "accent": "General American (gritty, street-smart, unpolished)",
+        "pacing": "Brisk, punchy, reactive; clips sentence endings when annoyed, slows down only for rare genuine vulnerability",
+        "tone_and_delivery": "Cynical, cocky, and irreverent on the surface, masking deep exhaustion and reluctant loyalty; grounded and unsentimental when dropping his guard",
+        "voice_direction_prompt": "Speak as a cynical, 24-year-old antihero with a mid-low, slightly raspy baritone and a casual General American accent. Keep the pacing brisk and conversational, with a cocky, irreverent edge that masks deep exhaustion. Drop the sarcasm and soften the delivery slightly only when speaking to someone you care about, keeping the tone grounded and unsentimental."
+      },
+      "Alice Elliot": {
+        "role": "White Mage / Exorcist",
+        "gender": "Female",
+        "age_range": "Early 20s (20)",
+        "pitch": "Mid-high soprano (clear and lyrical without sounding shrill)",
+        "timbre": "Pure, warm, lightly breathy with quiet underlying steel",
+        "accent": "Soft Received Pronunciation (early 1900s British)",
+        "pacing": "Measured, gentle, and thoughtful; pauses briefly before difficult admissions, speaks with firm clarity during exorcisms",
+        "tone_and_delivery": "Compassionate, earnest, and vulnerable, yet projecting quiet, unwavering resolve in the face of occult danger",
+        "voice_direction_prompt": "Speak as a compassionate young British woman in her early twenties with a clear, warm, mid-high voice and a soft Received Pronunciation accent. Maintain a gentle, measured pace with a slight breathy vulnerability, but project quiet, unwavering resolve when confronting danger or reciting sacred incantations."
+      },
+      "Li Zhuzhen": {
+        "role": "Taoist Sage",
+        "gender": "Male",
+        "age_range": "Late 60s (elderly)",
+        "pitch": "Mid-low weathered tenor (settled in the chest with a slightly reedy top)",
+        "timbre": "Dry, raspy, warm, and resonant with age",
+        "accent": "Subtle Mandarin-inflected English (crisp consonants, natural, never caricature)",
+        "pacing": "Unhurried, deliberate, and rhythmic; playful pauses before dry punchlines, solemn cadence when chanting spells",
+        "tone_and_delivery": "Wry, mischievous, and wise-cracking during banter, shifting seamlessly to authoritative reverence when addressing spirits or ancient magic",
+        "voice_direction_prompt": "Speak as a seasoned, wise-cracking elderly Taoist sage with a weathered, slightly raspy mid-low voice and a subtle, natural Mandarin-inflected English accent. Keep the pacing unhurried and rhythmic—dryly amused during banter, then shifting to solemn, resonant authority when discussing spirits or ancient magic."
+      },
+      "Margarete G. Zelle": {
+        "role": "International Spy",
+        "gender": "Female",
+        "age_range": "Mid-to-late 20s (26)",
+        "pitch": "Mid-low alto",
+        "timbre": "Smooth, velvety, smoky, with a sharp teasing bite",
+        "accent": "Polished Continental European (subtle Dutch/German precision)",
+        "pacing": "Confident, brisk, and clipped; articulate and effortlessly in control even under fire",
+        "tone_and_delivery": "Glamorous, sharp-witted, and flirtatious when teasing, snapping cleanly into ice-cold professional focus",
+        "voice_direction_prompt": "Speak as a glamorous, sharp-witted 1913 espionage agent with a smooth, smoky alto voice and a subtle Continental European accent. Deliver lines with brisk, clipped precision and effortless confidence, balancing playful, flirtatious teasing with ice-cold professional focus."
+      },
+      "Keith Valentine": {
+        "role": "Aristocratic Vampire",
+        "gender": "Male",
+        "age_range": "Ageless (appears late 20s to early 30s)",
+        "pitch": "Low, smooth baritone",
+        "timbre": "Silky, languid, slightly hollow and aristocratic",
+        "accent": "Refined Old-World European / Transatlantic",
+        "pacing": "Slow, drawling, and unbothered; subtly stretches vowels as if perpetually bored",
+        "tone_and_delivery": "Detached, dryly amused, and effortlessly superior, treating apocalyptic threats like minor curiosities",
+        "voice_direction_prompt": "Speak as an immortal, eternally bored aristocratic vampire with a low, silky baritone and a refined Old-World European accent. Keep the pacing slow, languid, and utterly unbothered, infusing every line with dry, detached amusement as if the end of the world is merely a mild curiosity."
+      },
+      "Halley Brancket": {
+        "role": "London Street Urchin / Esper",
+        "gender": "Male",
+        "age_range": "Early teens (12-13)",
+        "pitch": "High adolescent tenor",
+        "timbre": "Bright, scrappy, slightly nasal and raspy from street shouting",
+        "accent": "Working-class London / Cockney",
+        "pacing": "Fast, energetic, and impulsive; tumbles over words when excited or defensive",
+        "tone_and_delivery": "Cheeky, street-smart, and fiercely loyal, hiding vulnerability behind defensive bravado that softens into earnestness around people he trusts",
+        "voice_direction_prompt": "Speak as a fiercely loyal, street-smart London orphan boy with a bright, slightly raspy youthful voice and a working-class Cockney accent. Keep the pacing fast, energetic, and impulsive, with a cheeky, defensive bravado that softens into earnestness around people he trusts."
+      }
+    },
+    "key_npcs_and_villains": {
+      "Roger Bacon": {
+        "role": "Eccentric Alchemist",
+        "gender": "Male",
+        "age_range": "Centuries-old (elderly)",
+        "pitch": "High, thin, cracking tenor",
+        "timbre": "Squeaky, wheezy, erratic, and gleefully unhinged",
+        "accent": "Exaggerated, theatrical archaic British",
+        "pacing": "Erratic and darting; races through manic tangents before abruptly stopping for a cackle or deadpan remark",
+        "tone_and_delivery": "Bizarre, manic, and darkly playful, oscillating between eccentric rambling and sudden eerie lucidity",
+        "voice_direction_prompt": "Speak as a bizarre, centuries-old alchemist with a high, cracked, slightly wheezy voice and an exaggerated, archaic British accent. Use erratic, darting pacing—jumping between manic, gleeful rambling and sudden, eerie stillness."
+      },
+      "Albert Simon": {
+        "role": "Warlock / Main Antagonist",
+        "gender": "Male",
+        "age_range": "40s to 50s",
+        "pitch": "Deep, commanding bass-baritone",
+        "timbre": "Booming, velvety, and coldly resonant",
+        "accent": "Formal, aristocratic British (RP)",
+        "pacing": "Slow, deliberate, and ceremonial; gives every syllable weight",
+        "tone_and_delivery": "Cultured, fanatical, and chillingly polite; never raises his voice in anger, deriving menace from absolute calm and conviction",
+        "voice_direction_prompt": "Speak as a cultured, fanatical British warlock with a deep, velvety bass-baritone and formal aristocratic Received Pronunciation. Keep the pacing slow, deliberate, and ceremonial, delivering terrifying declarations with calm, chillingly polite conviction and zero frantic energy."
+      }
+    }
+  }
+}
