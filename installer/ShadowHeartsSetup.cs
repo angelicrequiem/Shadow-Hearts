@@ -4,10 +4,12 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
+using System.Reflection;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace ShadowHeartsTools
 {
@@ -30,15 +32,36 @@ namespace ShadowHeartsTools
         public SetupWindow()
         {
             Title = "Shadow Hearts (2001) — Mod & HD Pack Installer";
-            Width = 620;
+            Width = 820;
             Height = 560;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             ResizeMode = ResizeMode.CanMinimize;
             Background = BrushFrom("#121014");
             Foreground = BrushFrom("#EAE3D2");
             FontFamily = new FontFamily("Segoe UI");
+            Icon = LoadEmbeddedImage("shadow_hearts.ico");
+
+            var shell = new Grid();
+            shell.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(200) });
+            shell.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+            var sidebarBorder = new Border
+            {
+                BorderBrush = BrushFrom("#3B303A"),
+                BorderThickness = new Thickness(0, 0, 1, 0),
+                Background = BrushFrom("#0D0B0F")
+            };
+            var sideSrc = LoadEmbeddedImage("sidebar.png");
+            if (sideSrc != null)
+            {
+                sidebarBorder.Child = new Image { Source = sideSrc, Stretch = Stretch.UniformToFill };
+            }
+            Grid.SetColumn(sidebarBorder, 0);
+            shell.Children.Add(sidebarBorder);
 
             var root = new Grid();
+            Grid.SetColumn(root, 1);
+            shell.Children.Add(root);
             root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(100) });
             root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(1, GridUnitType.Star) });
             root.RowDefinitions.Add(new RowDefinition { Height = new GridLength(66) });
@@ -217,7 +240,7 @@ namespace ShadowHeartsTools
             Grid.SetRow(footer, 2);
             root.Children.Add(footer);
 
-            Content = root;
+            Content = shell;
             Log("Ready. Select components and click INSTALL.");
         }
 
@@ -427,6 +450,26 @@ namespace ShadowHeartsTools
         private static SolidColorBrush BrushFrom(string hex)
         {
             return (SolidColorBrush)new BrushConverter().ConvertFromString(hex);
+        }
+
+        private static ImageSource LoadEmbeddedImage(string resourceName)
+        {
+            try
+            {
+                var asm = Assembly.GetExecutingAssembly();
+                using (var s = asm.GetManifestResourceStream(resourceName))
+                {
+                    if (s == null) return null;
+                    var bmp = new BitmapImage();
+                    bmp.BeginInit();
+                    bmp.CacheOption = BitmapCacheOption.OnLoad;
+                    bmp.StreamSource = s;
+                    bmp.EndInit();
+                    bmp.Freeze();
+                    return bmp;
+                }
+            }
+            catch { return null; }
         }
     }
 

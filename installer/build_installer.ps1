@@ -1,11 +1,14 @@
 <#
 .SYNOPSIS
     Compiles standalone ShadowHearts_Launcher.exe and ShadowHearts_Setup.exe
-    using the built-in Windows .NET Framework C# compiler (zero external deps).
+    with embedded custom icon (shadow_hearts.ico) and sidebar art (sidebar.png).
 #>
 $ErrorActionPreference = "Stop"
 $Here   = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Root   = Split-Path -Parent $Here
+$Assets = Join-Path $Here "assets"
+$Icon   = Join-Path $Assets "shadow_hearts.ico"
+$Art    = Join-Path $Assets "sidebar.png"
 $OutDir = Join-Path $Root "dist"
 New-Item -ItemType Directory -Force $OutDir | Out-Null
 
@@ -26,9 +29,17 @@ function Build-App($Name, $SrcFile, $OutName) {
         "/reference:$WpfDir\WindowsBase.dll",
         "/reference:$FxDir\System.Xaml.dll",
         "/reference:$FxDir\System.IO.Compression.dll",
-        "/reference:$FxDir\System.IO.Compression.FileSystem.dll",
-        $SrcFile
+        "/reference:$FxDir\System.IO.Compression.FileSystem.dll"
     )
+    if (Test-Path $Icon) {
+        $argsList += "/win32icon:$Icon"
+        $argsList += "/resource:$Icon,shadow_hearts.ico"
+    }
+    if (Test-Path $Art) {
+        $argsList += "/resource:$Art,sidebar.png"
+    }
+    $argsList += $SrcFile
+
     Write-Host "Compiling $OutName..." -ForegroundColor Cyan
     & $Csc @argsList
     if ($LASTEXITCODE -ne 0) { throw "Compilation failed for $Name (exit $LASTEXITCODE)" }
