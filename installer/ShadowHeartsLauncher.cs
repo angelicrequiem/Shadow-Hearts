@@ -3,7 +3,10 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
@@ -13,6 +16,10 @@ namespace ShadowHeartsTools
 {
     public class LauncherWindow : Window
     {
+        private const string CurrentVersion = "1.1.0";
+        private const string ReleasesApiUrl = "https://api.github.com/repos/angelicrequiem/Shadow-Hearts/releases/latest";
+        private const string ReleasesPageUrl = "https://github.com/angelicrequiem/Shadow-Hearts/releases";
+
         private readonly string _defaultNocturneDir = @"C:\Recomp Library\shadow-hearts-nocturne";
         private readonly string _voicePackRoot = @"C:\Users\angel\.gemini\antigravity\scratch\shadow-hearts-voice-pack";
 
@@ -210,12 +217,17 @@ namespace ShadowHeartsTools
             toolsGrid.Add(t4);
             body.Children.Add(toolsGrid);
 
+            var btnUpdate = MakeSecondaryButton("Check for Updates");
+            btnUpdate.Margin = new Thickness(0, 8, 0, 0);
+            btnUpdate.Click += async (s, e) => await CheckForUpdatesAsync(false);
+            body.Children.Add(btnUpdate);
+
             _chkVoiceLog = new CheckBox
             {
                 Content = "Enable SH1_VOICE_LOG=1 debug logging on launch",
                 Foreground = BrushFrom("#B5A798"),
                 FontSize = 11,
-                Margin = new Thickness(0, 12, 0, 0)
+                Margin = new Thickness(0, 10, 0, 0)
             };
             body.Children.Add(_chkVoiceLog);
 
@@ -262,6 +274,7 @@ namespace ShadowHeartsTools
 
             Content = shell;
             RefreshStatus();
+            Loaded += async (s, e) => await CheckForUpdatesAsync(true);
         }
 
         private bool _loadingIni = false;
@@ -371,6 +384,112 @@ namespace ShadowHeartsTools
                 return;
             }
             Process.Start(new ProcessStartInfo { FileName = path, UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(path) });
+        }
+
+        private async Task CheckForUpdatesAsync(bool silentIfUpToDate)
+        {
+            if (!silentIfUpToDate)
+                _statusFooter.Text = "Checking GitHub for updates...";
+
+            await Task.Run(() =>
+            {
+                try
+                {
+                    ServicePointManager.SecurityProtocol = SecurityProtocolType.Tls12;
+                    string json;
+                    using (var wc = new WebClient())
+                    {
+                        wc.Headers.Add("User-Agent", "ShadowHearts-Launcher/" + CurrentVersion);
+                        wc.Headers.Add("Accept", "application/vnd.github+json");
+                        json = wc.DownloadString(ReleasesApiUrl);
+                    }
+
+                    var tagMatch = Regex.Match(json, "\"tag_name\"\\s*:\\s*\"([^\"]+)\"");
+                    var urlMatch = Regex.Match(json, "\"html_url\"\\s*:\\s*\"([^\"]+)\"");
+                    var exeMatch = Regex.Match(json, "\"browser_download_url\"\\s*:\\s*\"([^\"]*ShadowHearts_Launcher\\.exe)\"");
+
+                    string latestTag = tagMatch.Success ? tagMatch.Groups[1].Value.TrimStart('v', 'V') : "";
+                    string htmlUrl = urlMatch.Success ? urlMatch.Groups[1].Value : ReleasesPageUrl;
+                    string exeUrl = exeMatch.Success ? exeMatch.Groups[1].Value : "";
+
+                    if (string.IsNullOrEmpty(latestTag))
+                    {
+                        Dispatcher.Invoke(() => { if (!silentIfUpToDate) _statusFooter.Text = "No release tag found"; });
+                        return;
+                    }
+
+                    Version curVer, latVer;
+                    bool isNewer = false;
+                    if (Version.TryParse(CurrentVersion, out curVer) && Version.TryParse(latestTag, out latVer))
+                        isNewer = latVer > curVer;
+                    else
+                        isNewer = !string.Equals(latestTag, CurrentVersion, StringComparison.OrdinalIgnoreCase);
+
+                    if (!isNewer)
+                    {
+                        Dispatcher.Invoke(() =>
+                        {
+                            _statusFooter.Text = "Up to date (v" + CurrentVersion + ")";
+                            if (!silentIfUpToDate)
+                                MessageBox.Show("You are on the latest version (v" + CurrentVersion + ").", "No Updates Found", MessageBoxButton.OK, MessageBoxImage.Information);
+                        });
+                        return;
+                    }
+
+                    Dispatcher.Invoke(() =>
+                    {
+                        _statusFooter.Text = "Update available: v" + latestTag;
+                        var res = MessageBox.Show(
+                            "A new version (v" + latestTag + ") is available!\nCurrent version: v" + CurrentVersion + "\n\n" +
+                            (string.IsNullOrEmpty(exeUrl)
+                                ? "Open the GitHub Releases page to download?"
+                                : "Download and auto-update ShadowHearts_Launcher.exe now?"),
+                            "Update Available",
+                            MessageBoxButton.YesNo,
+                            MessageBoxImage.Information);
+
+                        if (res != MessageBoxResult.Yes) return;
+
+                        if (string.IsNullOrEmpty(exeUrl))
+                        {
+                            Process.Start(new ProcessStartInfo { FileName = htmlUrl, UseShellExecute = true });
+                            return;
+                        }
+
+                        try
+                        {
+                            string currentExe = Assembly.GetExecutingAssembly().Location;
+                            string newExe = currentExe + ".new";
+                            _statusFooter.Text = "Downloading v" + latestTag + "...";
+                            using (var wc = new WebClient())
+                            {
+                                wc.Headers.Add("User-Agent", "ShadowHearts-Launcher/" + CurrentVersion);
+                                wc.DownloadFile(exeUrl, newExe);
+                            }
+                            string cmdArgs = "/c ping 127.0.0.1 -n 2 > nul & move /y \"" + newExe + "\" \"" + currentExe + "\" > nul & start \"\" \"" + currentExe + "\"";
+                            Process.Start(new ProcessStartInfo("cmd.exe", cmdArgs)
+                            {
+                                CreateNoWindow = true,
+                                UseShellExecute = false
+                            });
+                            Application.Current.Shutdown();
+                        }
+                        catch (Exception dlEx)
+                        {
+                            MessageBox.Show("Auto-update failed:\n" + dlEx.Message + "\n\nOpening release page instead.", "Update Error", MessageBoxButton.OK, MessageBoxImage.Warning);
+                            Process.Start(new ProcessStartInfo { FileName = htmlUrl, UseShellExecute = true });
+                        }
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        if (!silentIfUpToDate)
+                            _statusFooter.Text = "Update check failed: " + ex.Message;
+                    });
+                }
+            });
         }
 
         private void OpenFolder(string path)
