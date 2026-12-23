@@ -367,8 +367,29 @@ namespace ShadowHeartsTools
             }
             try
             {
-                string fileName = File.Exists(nocturneExe) ? nocturneExe : nfgExe;
-                string args = File.Exists(nocturneExe) ? "--play sh1" : "--game sh1";
+                string fileName;
+                string args;
+                if (File.Exists(nocturneExe))
+                {
+                    fileName = nocturneExe;
+                    args = "--play sh1";
+                }
+                else
+                {
+                    fileName = nfgExe;
+                    string gameDll = Path.Combine(Sh1Dir, "game.dll");
+                    if (!File.Exists(gameDll))
+                    {
+                        MessageBox.Show("Missing compiled game module:\n" + gameDll, "Missing game.dll", MessageBoxButton.OK, MessageBoxImage.Warning);
+                        return;
+                    }
+                    string memcard = Path.Combine(Sh1Dir, "memcard.ps2");
+                    args = "--game sh1 --game-dll \"" + gameDll + "\" --game-dir \"" + Sh1Dir + "\" --memcard \"" + memcard + "\" --window";
+                    string isoFile = Path.Combine(Sh1Dir, "iso_path.txt");
+                    string discPath = File.Exists(isoFile) ? File.ReadAllText(isoFile).Trim() : "";
+                    if (!string.IsNullOrEmpty(discPath) && (File.Exists(discPath) || Directory.Exists(discPath)))
+                        args += " --disc \"" + discPath + "\"";
+                }
 
                 var psi = new ProcessStartInfo
                 {
