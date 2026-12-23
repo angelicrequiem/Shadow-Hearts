@@ -39,6 +39,12 @@ constexpr std::uint32_t kCmpsUniquePtrAddr   = 0x004D6CE8u;  // CMPS *CMPS::pUni
 constexpr std::uint32_t kScriptObjCtrlAddr   = 0x004D6D38u;  // ScriptObj *ScriptObj::Ctrl
 constexpr std::uint32_t kScriptMsgItemVtable = 0x004D5450u;  // __vt__13ScriptMsgItem
 
+// Verified SH1 BGM globals (SLUS_203.47 symbol table)
+constexpr std::uint32_t kK2CtrlBgmNoAddr     = 0x004D6E10u;  // int[2] active BGM track ID
+constexpr std::uint32_t kK2CtrlBgmStatAddr   = 0x004D6E08u;  // int[2] active BGM status
+constexpr std::uint32_t kK2CtrlBgmVolAddr    = 0x004D6E30u;  // int[2] active BGM volume
+constexpr std::uint32_t kK2CtrlBgmNameAddr   = 0x007EBC00u;  // char[128] active BGM name
+
 // ScriptObj offsets
 constexpr std::uint32_t kScrWinCtrlBase      = 220u;  // _msgw_ctrl[4], stride 64
 constexpr std::uint32_t kScrWinCtrlStride    = 64u;
@@ -300,6 +306,143 @@ struct EngineState {
     std::size_t fade_rem_frames = 0;
     float duck_gain = 1.0f;
 
+    // Custom BGM replacement state (<game_dir>/mods/music/)
+    std::filesystem::path music_root;
+    std::unordered_map<std::string, std::filesystem::path> bgm_map;
+    std::mutex bgm_mtx;
+    std::shared_ptr<const std::vector<std::int16_t>> bgm_pcm;
+    std::size_t bgm_pos_samples = 0;
+    bool bgm_active = false;
+    bool bgm_fading_out = false;
+    float bgm_gain = 0.0f;
+    int last_bgm_no = -1;
+    std::string last_bgm_name;
+    std::atomic<std::uint64_t> bgm_gen{0};
+    std::thread bgm_loader;
+
+    void load_bgm_index() {
+        bgm_map.clear();
+        std::error_code ec;
+        music_root = voice_root.parent_path() / "music";
+        if (!std::filesystem::is_directory(music_root, ec)) return;
+        const auto tsv = music_root / "bgm_index.tsv";
+        std::ifstream f(tsv, std::ios::binary);
+        if (f.is_open()) {
+            std::string line;
+            while (std::getline(f, line)) {
+                while (!line.empty() && (line.back() == '\r' || line.back() == '\n')) line.pop_back();
+                if (line.empty() || line[0] == '#') continue;
+                const std::size_t tab = line.find('\t');
+                if (tab == std::string::npos || tab == 0 || tab + 1 >= line.size()) continue;
+                const std::string key = normalize_lookup_text(line.substr(0, tab));
+                const std::filesystem::path fp = music_root / line.substr(tab + 1);
+                if (std::filesystem::is_regular_file(fp, ec)) {
+                    bgm_map[key] = fp;
+                }
+            }
+        }
+        log_line("BGM index loaded: " + std::to_string(bgm_map.size()) + " custom track(s) from " + music_root.string());
+    }
+
+    const std::filesystem::path *find_bgm_file(int bgm_no, const std::string &bgm_name) {
+        if (bgm_map.empty()) {
+            std::error_code ec;
+            if (!std::filesystem::is_directory(music_root, ec)) return nullptr;
+        }
+        const std::string num_key = std::to_string(bgm_no);
+        auto it = bgm_map.find(num_key);
+        if (it != bgm_map.end()) return &it->second;
+        if (!bgm_name.empty()) {
+            const std::string nk = normalize_lookup_text(bgm_name);
+            it = bgm_map.find(nk);
+            if (it != bgm_map.end()) return &it->second;
+        }
+        // Direct filename fallback: mods/music/<bgm_no>.wav or .mp3
+        static thread_local std::filesystem::path direct_hit;
+        std::error_code ec;
+        for (const char *ext : {".wav", ".mp3", ".flac", ".m4a"}) {
+            std::filesystem::path cand = music_root / (num_key + ext);
+            if (std::filesystem::is_regular_file(cand, ec)) {
+                direct_hit = std::move(cand);
+                return &direct_hit;
+            }
+        }
+        return nullptr;
+    }
+
+    void request_bgm_play(const std::filesystem::path &path) {
+        const std::uint64_t g = bgm_gen.fetch_add(1, std::memory_order_acq_rel) + 1;
+        {
+            std::lock_guard<std::mutex> lk(bgm_mtx);
+            bgm_active = true;
+            bgm_fading_out = false;
+        }
+        if (bgm_loader.joinable()) bgm_loader.detach();
+        bgm_loader = std::thread([this, path, g]() {
+#ifdef _WIN32
+            const HRESULT co_hr = CoInitializeEx(nullptr, COINIT_MULTITHREADED);
+            const HRESULT mf_hr = MFStartup(MF_VERSION, MFSTARTUP_LITE);
+            if (SUCCEEDED(mf_hr)) {
+                auto pcm = std::make_shared<std::vector<std::int16_t>>();
+                if (decode_audio_mf(path, *pcm, bgm_gen, g)) {
+                    if (bgm_gen.load(std::memory_order_acquire) == g) {
+                        std::lock_guard<std::mutex> lk(bgm_mtx);
+                        bgm_pcm = std::move(pcm);
+                        bgm_pos_samples = 0;
+                        bgm_fading_out = false;
+                        bgm_active = true;
+                        log_line("BGM READY: " + path.filename().string() + " (" + std::to_string(bgm_pcm->size() / 2) + " frames)");
+                    }
+                }
+            }
+            if (SUCCEEDED(mf_hr)) MFShutdown();
+            if (SUCCEEDED(co_hr)) CoUninitialize();
+#else
+            (void)path; (void)g;
+#endif
+        });
+    }
+
+    void request_bgm_stop() {
+        bgm_gen.fetch_add(1, std::memory_order_acq_rel);
+        std::lock_guard<std::mutex> lk(bgm_mtx);
+        bgm_active = false;
+        bgm_fading_out = true;
+    }
+
+    void tick_bgm(const std::uint8_t *ram, std::uint32_t ram_size) {
+        const int bgm_no = static_cast<int>(rd32(ram, ram_size, kK2CtrlBgmNoAddr));
+        const int bgm_stat = static_cast<int>(rd32(ram, ram_size, kK2CtrlBgmStatAddr));
+        const std::string bgm_name = read_cstr(ram, ram_size, kK2CtrlBgmNameAddr, 96);
+
+        if (bgm_no != last_bgm_no || bgm_name != last_bgm_name) {
+            last_bgm_no = bgm_no;
+            last_bgm_name = bgm_name;
+            if (bgm_no > 0 || !bgm_name.empty()) {
+                log_line("BGM CHANGE no=" + std::to_string(bgm_no) + " stat=" + std::to_string(bgm_stat) + " name=\"" + bgm_name + "\"");
+                if (const auto *fp = find_bgm_file(bgm_no, bgm_name)) {
+                    log_line("BGM MATCH -> " + fp->filename().string());
+                    request_bgm_play(*fp);
+                } else {
+                    request_bgm_stop();
+                }
+            } else {
+                request_bgm_stop();
+            }
+        }
+
+        // Mute PS2 sequenced BGM cleanly while a custom Suno track is active (keeps all SFX untouched!)
+        bool mute_native = false;
+        {
+            std::lock_guard<std::mutex> lk(bgm_mtx);
+            mute_native = bgm_active;
+        }
+        if (mute_native && kK2CtrlBgmVolAddr + 4u <= ram_size) {
+            std::uint8_t *wram = const_cast<std::uint8_t *>(ram);
+            std::memset(wram + kK2CtrlBgmVolAddr, 0, 4);
+        }
+    }
+
     void log_line(const std::string &msg) {
         if (!log_enabled) return;
         std::fprintf(stderr, "[sh1_voice] %s\n", msg.c_str());
@@ -477,6 +620,7 @@ void init(const std::string &voice_dir) {
     }
 
     g_state.load_index();
+    g_state.load_bgm_index();
     g_state.stop_worker = false;
     g_state.worker = std::thread([] { g_state.worker_loop(); });
 }
@@ -530,6 +674,8 @@ void on_frame(const std::uint8_t *ram, std::uint32_t ram_size) {
     if (!g_state.enabled.load(std::memory_order_acquire)) return;
     if (!g_state.log_enabled && !g_state.has_pack.load(std::memory_order_acquire)) return;
     if (!check_sh1_elf(ram, ram_size)) return;
+
+    g_state.tick_bgm(ram, ram_size);
 
     // 1. Read current map name from CMPS::pUnique (+4 = mps_id)
     std::string map_name;
@@ -718,13 +864,28 @@ void mix(std::int16_t *samples, std::size_t frames, bool muted, float master_gai
 
     const bool has_voice = enabled && g_state.active_pcm && g_state.play_pos_samples + 1 < g_state.active_pcm->size();
 
-    if (!has_voice && g_state.duck_gain >= 0.999f) {
+    // Grab active custom BGM snapshot without blocking audio thread
+    std::shared_ptr<const std::vector<std::int16_t>> bgm_snap;
+    bool bgm_want = false;
+    if (!muted) {
+        std::unique_lock<std::mutex> blk(g_state.bgm_mtx, std::try_to_lock);
+        if (blk.owns_lock()) {
+            bgm_snap = g_state.bgm_pcm;
+            bgm_want = g_state.bgm_active && bgm_snap && bgm_snap->size() >= 2;
+        }
+    }
+
+    if (!has_voice && !bgm_want && g_state.bgm_gain <= 0.001f && g_state.duck_gain >= 0.999f) {
         g_state.duck_gain = 1.0f;
+        g_state.bgm_gain = 0.0f;
         return;
     }
 
     const std::int16_t *pcm = has_voice ? g_state.active_pcm->data() : nullptr;
     const std::size_t pcm_len = has_voice ? g_state.active_pcm->size() : 0;
+    const std::int16_t *bpcm = (bgm_snap && bgm_snap->size() >= 2) ? bgm_snap->data() : nullptr;
+    const std::size_t bpcm_len = bpcm ? bgm_snap->size() : 0;
+    const float bgm_master = std::clamp(master_gain, 0.0f, 2.0f) * 0.72f;
 
     for (std::size_t i = 0; i < frames; ++i) {
         float vl = 0.0f, vr = 0.0f;
@@ -760,8 +921,23 @@ void mix(std::int16_t *samples, std::size_t frames, bool muted, float master_gai
             g_state.duck_gain = std::min(1.0f, g_state.duck_gain + kDuckReleasePerFrame);
         }
 
-        const float gl = static_cast<float>(samples[i * 2]) * g_state.duck_gain + vl;
-        const float gr = static_cast<float>(samples[i * 2 + 1]) * g_state.duck_gain + vr;
+        // Custom looping BGM mix (also ducked under AI voices!)
+        float bl = 0.0f, br = 0.0f;
+        if (bpcm && bpcm_len >= 2) {
+            const float step = 1.0f / (0.250f * kSampleRate);
+            if (bgm_want) g_state.bgm_gain = std::min(1.0f, g_state.bgm_gain + step);
+            else          g_state.bgm_gain = std::max(0.0f, g_state.bgm_gain - step);
+            if (g_state.bgm_gain > 0.001f) {
+                const float g = g_state.bgm_gain * bgm_master * g_state.duck_gain;
+                bl = static_cast<float>(bpcm[g_state.bgm_pos_samples]) * g;
+                br = static_cast<float>(bpcm[g_state.bgm_pos_samples + 1]) * g;
+                g_state.bgm_pos_samples += 2;
+                if (g_state.bgm_pos_samples + 1 >= bpcm_len) g_state.bgm_pos_samples = 0;
+            }
+        }
+
+        const float gl = static_cast<float>(samples[i * 2]) * g_state.duck_gain + bl + vl;
+        const float gr = static_cast<float>(samples[i * 2 + 1]) * g_state.duck_gain + br + vr;
 
         auto soft_clip = [](float x) -> std::int16_t {
             if (x > 32767.0f) x = 32767.0f;
