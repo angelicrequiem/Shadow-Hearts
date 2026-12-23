@@ -1,11 +1,13 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net;
 using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
@@ -29,6 +31,7 @@ namespace ShadowHeartsTools
         private CheckBox _chkHdFmv;
         private CheckBox _chkDesktopShortcut;
         private ProgressBar _progress;
+        private TextBlock _progressLabel;
         private TextBox _logBox;
         private Button _btnInstall;
         private Button _btnLaunch;
@@ -37,7 +40,7 @@ namespace ShadowHeartsTools
         {
             Title = "Shadow Hearts (2001) — Standalone Installer";
             Width = 820;
-            Height = 600;
+            Height = 620;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
             ResizeMode = ResizeMode.CanMinimize;
             Background = BrushFrom("#121014");
@@ -90,7 +93,7 @@ namespace ShadowHeartsTools
             });
             hStack.Children.Add(new TextBlock
             {
-                Text = "Standalone installer — bundles Core engine, AI Voices & HD Packs (bring your own PS2 ISO)",
+                Text = "Portable standalone installer — Core engine, AI Voices & HD Packs (bring your own PS2 ISO)",
                 FontSize = 11.5,
                 Foreground = BrushFrom("#B5A798"),
                 Margin = new Thickness(0, 4, 0, 0)
@@ -101,9 +104,8 @@ namespace ShadowHeartsTools
 
             var body = new StackPanel { Margin = new Thickness(24, 12, 24, 10) };
 
-            // Install Dir
-            body.Children.Add(MakeFieldLabel("Install Folder (standalone, no separate Nocturne required)"));
-            var dirRow = MakeBrowseRow(out _dirBox, _defaultInstallDir, () =>
+            body.Children.Add(MakeFieldLabel("Install Folder (portable, no separate Nocturne required)"));
+            body.Children.Add(MakeBrowseRow(out _dirBox, _defaultInstallDir, () =>
             {
                 var dlg = new Microsoft.Win32.OpenFileDialog
                 {
@@ -113,12 +115,10 @@ namespace ShadowHeartsTools
                 };
                 if (dlg.ShowDialog() == true)
                     _dirBox.Text = Path.GetDirectoryName(dlg.FileName) ?? _defaultInstallDir;
-            });
-            body.Children.Add(dirRow);
+            }));
 
-            // Optional PS2 ISO
-            body.Children.Add(MakeFieldLabel("Shadow Hearts (USA) PS2 ISO / Disc Image (required for first-time setup)"));
-            var isoRow = MakeBrowseRow(out _isoBox, "", () =>
+            body.Children.Add(MakeFieldLabel("Shadow Hearts (USA) PS2 ISO / Disc Image (required for first-time play)"));
+            body.Children.Add(MakeBrowseRow(out _isoBox, "", () =>
             {
                 var dlg = new Microsoft.Win32.OpenFileDialog
                 {
@@ -127,8 +127,7 @@ namespace ShadowHeartsTools
                 };
                 if (dlg.ShowDialog() == true)
                     _isoBox.Text = dlg.FileName;
-            });
-            body.Children.Add(isoRow);
+            }));
 
             var card = new Border
             {
@@ -148,12 +147,12 @@ namespace ShadowHeartsTools
                 Foreground = BrushFrom("#E6C57A"),
                 Margin = new Thickness(0, 0, 0, 6)
             });
-            _chkCore = MakeCheck("Core Runtime Engine (ShadowHearts-Core.zip — no Nocturne needed)", true);
-            _chkVoices = MakeCheck("AI Voice Pack (v1.1 Custom Main Cast + 80 NPCs)", true);
-            _chkHdTex = MakeCheck("Enable HD Textures (SH1_HD_Pack)", true);
-            _chkHdBg = MakeCheck("Enable Seamless 2x Field Backgrounds (SH1_HD_BG)", true);
-            _chkHdFmv = MakeCheck("Enable 2x HD FMV Cutscenes (SH1_HD_FMV)", true);
-            _chkDesktopShortcut = MakeCheck("Copy Launcher to install folder & create Desktop shortcut", true);
+            _chkCore = MakeCheck("Core Runtime Engine (ShadowHearts-Core.zip — nfg_ps2 + DLLs + game.dll)", true);
+            _chkVoices = MakeCheck("AI Voice Pack (v1.1 Custom Main Cast + 80 NPCs, 411 MiB)", true);
+            _chkHdTex = MakeCheck("HD Textures (UI 2D + World 3D, 2.2 GiB)", true);
+            _chkHdBg = MakeCheck("Seamless 2x Field Backgrounds (450 maps, 1.1 GiB)", true);
+            _chkHdFmv = MakeCheck("2x HD FMV Cutscenes (all 18 cutscenes, 2.0 GiB)", true);
+            _chkDesktopShortcut = MakeCheck("Copy Launcher & Uninstaller to install folder + Desktop shortcut", true);
             cStack.Children.Add(_chkCore);
             cStack.Children.Add(_chkVoices);
             cStack.Children.Add(_chkHdTex);
@@ -162,6 +161,15 @@ namespace ShadowHeartsTools
             cStack.Children.Add(_chkDesktopShortcut);
             card.Child = cStack;
             body.Children.Add(card);
+
+            _progressLabel = new TextBlock
+            {
+                Text = "Idle",
+                FontSize = 11,
+                Foreground = BrushFrom("#B5A798"),
+                Margin = new Thickness(0, 0, 0, 3)
+            };
+            body.Children.Add(_progressLabel);
 
             _progress = new ProgressBar
             {
@@ -178,7 +186,7 @@ namespace ShadowHeartsTools
 
             _logBox = new TextBox
             {
-                Height = 118,
+                Height = 114,
                 IsReadOnly = true,
                 TextWrapping = TextWrapping.Wrap,
                 VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
@@ -234,7 +242,7 @@ namespace ShadowHeartsTools
             root.Children.Add(footer);
 
             Content = shell;
-            Log("Ready. Installs standalone to C:\\Games\\Shadow Hearts (or any folder you pick).");
+            Log("Ready. Installs portable & standalone to C:\\Games\\Shadow Hearts (or any folder you pick).");
         }
 
         private void Log(string msg)
@@ -243,6 +251,15 @@ namespace ShadowHeartsTools
             {
                 _logBox.AppendText(msg + Environment.NewLine);
                 _logBox.ScrollToEnd();
+            });
+        }
+
+        private void SetProgress(double pct, string label)
+        {
+            Dispatcher.Invoke(() =>
+            {
+                _progress.Value = Math.Max(0, Math.Min(100, pct));
+                _progressLabel.Text = label;
             });
         }
 
@@ -260,7 +277,7 @@ namespace ShadowHeartsTools
             bool doShortcut = _chkDesktopShortcut.IsChecked == true;
 
             _btnInstall.IsEnabled = false;
-            _progress.Value = 5;
+            SetProgress(2, "Preparing install...");
 
             await Task.Run(() =>
             {
@@ -272,30 +289,18 @@ namespace ShadowHeartsTools
 
                     if (doCore)
                     {
-                        string coreZip = ResolveOrDownload("ShadowHearts-Core.zip");
-                        if (!string.IsNullOrEmpty(coreZip))
-                        {
-                            Log("[..] Extracting Core runtime engine...");
-                            using (var zip = ZipFile.OpenRead(coreZip))
-                            {
-                                foreach (var entry in zip.Entries)
-                                {
-                                    if (string.IsNullOrEmpty(entry.Name)) continue;
-                                    string outPath = Path.Combine(installDir, entry.FullName.Replace('/', Path.DirectorySeparatorChar));
-                                    Directory.CreateDirectory(Path.GetDirectoryName(outPath));
-                                    entry.ExtractToFile(outPath, true);
-                                }
-                            }
-                            Log("[OK] Core runtime installed to " + Path.Combine(installDir, "engine"));
-                        }
+                        ExtractReleaseZip("ShadowHearts-Core.zip", installDir, "Core Runtime Engine", 5, 18);
+                        string gameDll = Path.Combine(sh1Dir, "game.dll");
+                        if (!File.Exists(gameDll))
+                            Log("[WARN] game.dll missing after Core extraction: " + gameDll);
+                        else
+                            Log("[OK] Verified game.dll");
                     }
-
-                    Dispatcher.Invoke(() => _progress.Value = 30);
 
                     if (!string.IsNullOrEmpty(isoPath) && File.Exists(isoPath))
                     {
-                        Log("[OK] Registered PS2 disc image: " + isoPath);
                         File.WriteAllText(Path.Combine(sh1Dir, "iso_path.txt"), isoPath);
+                        Log("[OK] Registered PS2 disc image: " + isoPath);
                     }
 
                     if (doVoices)
@@ -307,9 +312,10 @@ namespace ShadowHeartsTools
                         }
                         else
                         {
-                            string voiceZip = ResolveOrDownload("Shadow-Hearts-SH1-AI-Voice-Mod-v1.1-CustomMainCast.zip");
+                            string voiceZip = ResolveOrDownload("Shadow-Hearts-SH1-AI-Voice-Mod-v1.1-CustomMainCast.zip", 18, 32);
                             if (!string.IsNullOrEmpty(voiceZip))
                             {
+                                SetProgress(32, "Extracting AI Voice Pack...");
                                 Log("[..] Extracting AI Voice Pack...");
                                 Directory.CreateDirectory(voicesDst);
                                 using (var zip = ZipFile.OpenRead(voiceZip))
@@ -333,31 +339,24 @@ namespace ShadowHeartsTools
                         }
                     }
 
-                    Dispatcher.Invoke(() => _progress.Value = 45);
-
                     if (doTex)
                     {
-                        ExtractReleaseZip("ShadowHearts-HD-Textures-UI2D.zip", sh1Dir, "HD Textures (UI 2D)");
-                        ExtractReleaseZip("ShadowHearts-HD-Textures-World3D.zip", sh1Dir, "HD Textures (World 3D)");
+                        ExtractReleaseZip("ShadowHearts-HD-Textures-UI2D.zip", sh1Dir, "HD Textures (UI 2D)", 35, 45);
+                        ExtractReleaseZip("ShadowHearts-HD-Textures-World3D.zip", sh1Dir, "HD Textures (World 3D)", 45, 60);
                     }
-
-                    Dispatcher.Invoke(() => _progress.Value = 62);
 
                     if (doBg)
                     {
-                        ExtractReleaseZip("ShadowHearts-HD-Backgrounds-2x.zip", sh1Dir, "Seamless 2x Field Backgrounds");
+                        ExtractReleaseZip("ShadowHearts-HD-Backgrounds-2x.zip", sh1Dir, "Seamless 2x Field Backgrounds", 60, 75);
                     }
-
-                    Dispatcher.Invoke(() => _progress.Value = 75);
 
                     if (doFmv)
                     {
-                        ExtractReleaseZip("ShadowHearts-HD-FMVs-Part1.zip", sh1Dir, "2x HD FMVs (Part 1)");
-                        ExtractReleaseZip("ShadowHearts-HD-FMVs-Part2.zip", sh1Dir, "2x HD FMVs (Part 2)");
+                        ExtractReleaseZip("ShadowHearts-HD-FMVs-Part1.zip", sh1Dir, "2x HD FMVs (Part 1)", 75, 84);
+                        ExtractReleaseZip("ShadowHearts-HD-FMVs-Part2.zip", sh1Dir, "2x HD FMVs (Part 2)", 84, 92);
                     }
 
-                    Dispatcher.Invoke(() => _progress.Value = 85);
-
+                    SetProgress(93, "Writing keys.ini...");
                     var lines = File.Exists(keysIni) ? File.ReadAllLines(keysIni).ToList() : new List<string>();
                     UpdateIniToken(lines, "active_mods", "voices", doVoices);
                     UpdateIniToken(lines, "texture_packs", "SH1_HD_Pack", doTex);
@@ -365,14 +364,16 @@ namespace ShadowHeartsTools
                     UpdateIniToken(lines, "video_packs", "SH1_HD_FMV", doFmv);
                     SetIniValue(lines, "hd_textures", (doTex || doBg) ? "on" : "off");
                     SetIniValue(lines, "hd_fmv", doFmv ? "on" : "off");
+                    SetIniDefault(lines, "sharp_2d", "sharpest");
+                    SetIniDefault(lines, "cas_sharpen", "35");
+                    SetIniDefault(lines, "anisotropy", "16");
                     File.WriteAllLines(keysIni, lines);
-                    Log("[OK] Updated " + keysIni);
-
-                    Dispatcher.Invoke(() => _progress.Value = 88);
+                    Log("[OK] Configured " + keysIni);
 
                     if (doShortcut)
                     {
-                        string launcherSrc = ResolveOrDownload("ShadowHearts_Launcher.exe");
+                        SetProgress(96, "Installing Launcher & Uninstaller...");
+                        string launcherSrc = ResolveOrDownload("ShadowHearts_Launcher.exe", 96, 98);
                         if (!string.IsNullOrEmpty(launcherSrc))
                         {
                             string launcherDst = Path.Combine(installDir, "ShadowHearts_Launcher.exe");
@@ -393,11 +394,20 @@ namespace ShadowHeartsTools
                             Process.Start(psi).WaitForExit();
                             Log("[OK] Created Desktop shortcut: Shadow Hearts.lnk");
                         }
+
+                        string uninstSrc = ResolveOrDownload("ShadowHearts_Uninstall.exe", 98, 99);
+                        if (!string.IsNullOrEmpty(uninstSrc))
+                        {
+                            string uninstDst = Path.Combine(installDir, "ShadowHearts_Uninstall.exe");
+                            if (!string.Equals(Path.GetFullPath(uninstSrc), Path.GetFullPath(uninstDst), StringComparison.OrdinalIgnoreCase))
+                                File.Copy(uninstSrc, uninstDst, true);
+                            Log("[OK] Installed ShadowHearts_Uninstall.exe");
+                        }
                     }
 
+                    SetProgress(100, "Complete!");
                     Dispatcher.Invoke(() =>
                     {
-                        _progress.Value = 100;
                         _btnLaunch.IsEnabled = true;
                         _btnInstall.IsEnabled = true;
                         _btnInstall.Content = "REINSTALL";
@@ -407,30 +417,41 @@ namespace ShadowHeartsTools
                 catch (Exception ex)
                 {
                     Log("[ERROR] " + ex.Message);
+                    SetProgress(0, "Error — see log");
                     Dispatcher.Invoke(() => _btnInstall.IsEnabled = true);
                 }
             });
         }
 
-        private void ExtractReleaseZip(string zipName, string targetRoot, string label)
+        private void ExtractReleaseZip(string zipName, string targetRoot, string label, double pctStart, double pctEnd)
         {
-            string zipPath = ResolveOrDownload(zipName);
+            double mid = pctStart + (pctEnd - pctStart) * 0.65;
+            string zipPath = ResolveOrDownload(zipName, pctStart, mid);
             if (string.IsNullOrEmpty(zipPath)) return;
+            SetProgress(mid, "Extracting " + label + "...");
             Log("[..] Extracting " + label + "...");
             using (var zip = ZipFile.OpenRead(zipPath))
             {
+                int total = Math.Max(1, zip.Entries.Count);
+                int done = 0;
                 foreach (var entry in zip.Entries)
                 {
+                    done++;
                     if (string.IsNullOrEmpty(entry.Name)) continue;
                     string outPath = Path.Combine(targetRoot, entry.FullName.Replace('/', Path.DirectorySeparatorChar));
                     Directory.CreateDirectory(Path.GetDirectoryName(outPath));
                     entry.ExtractToFile(outPath, true);
+                    if (done % 500 == 0 || done == total)
+                    {
+                        double p = mid + (pctEnd - mid) * (done / (double)total);
+                        SetProgress(p, "Extracting " + label + " (" + done + "/" + total + ")");
+                    }
                 }
             }
             Log("[OK] Installed " + label + ".");
         }
 
-        private string ResolveOrDownload(string fileName)
+        private string ResolveOrDownload(string fileName, double pctStart, double pctEnd)
         {
             string exeDir = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location) ?? "";
             string[] candidates = new[]
@@ -445,12 +466,35 @@ namespace ShadowHeartsTools
             try
             {
                 string tmp = Path.Combine(Path.GetTempPath(), fileName);
-                Log("[..] Downloading " + fileName + " from GitHub Releases...");
+                Log("[..] Downloading " + fileName + "...");
+                var sw = Stopwatch.StartNew();
+                Exception dlError = null;
+                using (var done = new ManualResetEventSlim(false))
                 using (var wc = new WebClient())
                 {
                     wc.Headers.Add("User-Agent", "ShadowHearts-Setup/1.2.0");
-                    wc.DownloadFile(ReleaseBaseUrl + fileName, tmp);
+                    wc.DownloadProgressChanged += (s, e) =>
+                    {
+                        double mbDone = e.BytesReceived / 1048576.0;
+                        double mbTot = e.TotalBytesToReceive > 0 ? e.TotalBytesToReceive / 1048576.0 : 0;
+                        double spd = mbDone / Math.Max(0.1, sw.Elapsed.TotalSeconds);
+                        double frac = e.TotalBytesToReceive > 0 ? (e.BytesReceived / (double)e.TotalBytesToReceive) : 0;
+                        double p = pctStart + (pctEnd - pctStart) * frac;
+                        string lbl = mbTot > 0
+                            ? string.Format("Downloading {0}: {1:0.0} / {2:0.0} MiB ({3:0.0} MiB/s)", fileName, mbDone, mbTot, spd)
+                            : string.Format("Downloading {0}: {1:0.0} MiB ({2:0.0} MiB/s)", fileName, mbDone, spd);
+                        SetProgress(p, lbl);
+                    };
+                    wc.DownloadFileCompleted += (s, e) =>
+                    {
+                        dlError = e.Error;
+                        done.Set();
+                    };
+                    wc.DownloadFileAsync(new Uri(ReleaseBaseUrl + fileName), tmp);
+                    done.Wait();
                 }
+                if (dlError != null) throw dlError;
+                Log("[OK] Downloaded " + fileName);
                 return tmp;
             }
             catch (Exception ex)
@@ -469,6 +513,19 @@ namespace ShadowHeartsTools
                 Process.Start(new ProcessStartInfo { FileName = exe, UseShellExecute = true, WorkingDirectory = Path.GetDirectoryName(exe) });
                 Close();
             }
+        }
+
+        private static void SetIniDefault(List<string> lines, string key, string val)
+        {
+            foreach (var line in lines)
+            {
+                var t = line.Trim();
+                if (t.StartsWith("#")) continue;
+                int eq = t.IndexOf('=');
+                if (eq > 0 && t.Substring(0, eq).Trim().Equals(key, StringComparison.OrdinalIgnoreCase))
+                    return;
+            }
+            lines.Add(key + " = " + val);
         }
 
         private static void SetIniValue(List<string> lines, string key, string val)

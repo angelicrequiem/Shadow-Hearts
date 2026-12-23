@@ -1,66 +1,58 @@
-# Shadow Hearts (2001) AI Voice Mod & Pack Builder
+# Shadow Hearts (2001) — AI Voice Mod & HD Pack
 
-Turnkey AI voice acting pipeline and native runtime voice engine for **Shadow Hearts** (`SLUS-20347`) running in **Shadow Hearts: Nocturne** (`sh1` only — Koudelka, Covenant, and From the New World are untouched).
+A **portable, standalone** enhancement suite for **Shadow Hearts (2001, PS2, SLUS-20347)** powered by the Nocturne runtime.
 
-## Current Release Status
+> **Bring your own game:** No copyrighted Shadow Hearts disc images or ROMs are included or distributed here. You must supply your own legally dumped `Shadow Hearts (USA)` PS2 ISO/CHD.
 
-- **Full-game coverage**: **5,959 mastered MP3s** covering **10,469 active spoken lines** across all 370 active maps + `COMMON/EBATTLE.K2S` (from the Trans-Siberian Express through Neameto).
-- **46,031 FNV-1a index keys** installed to `C:\Recomp Library\shadow-hearts-nocturne\games\sh1\mods\voices`.
-- **88 distinct character voices** (0 narrator lines, 0 unassigned lines, 0 gender mismatches verified by automated tests).
-- **2-pass whole-script direction** (`scripts/full_game_bible.json` + `scripts/full_game.json`): Gemini 4 Hydrogen reads the full chronological script first, then directs every spoken line with reactive conversational acting cues.
-- **Studio mastering** (`src/master_audio.py`): Leading/trailing silence trimmed, clamped loudness normalization toward `-18.5 dB` mean, and `-1.5 dBFS` true-peak limiter (raw TTS originals preserved in `build/voices/`).
+---
 
 ## What's Included
 
-1. **Shadow Hearts Runtime Voice Engine** (`engine_patch/sh1_voice.hpp`, `engine_patch/sh1_voice.cpp` compiled into `engine\nfg_ps2.exe`):
-   - Strictly gated to `Ps2GameProfile::Sh1` and verified against Shadow Hearts' ELF signature (`0x004CAE40`).
-   - Hooks Shadow Hearts' live `CMPS::pUnique` (`0x004D6CE8`) map tracker and `ScriptObj::Ctrl` (`0x004D6D38`) dialogue queue (`Window 0`/`1` text paired with both `Window 2`/`3` speaker nameplates — covering both field cutscenes and `EBATTLE.K2S` mid-battle boss dialogue). **Zero `game.dll` recompile required.**
-   - Decodes MP3/WAV asynchronously via Windows Media Foundation (`IMFSourceReader`) to 48 kHz stereo PCM and mixes directly into Nocturne's SDL2 audio stream with smooth **-4.7 dB BGM ducking** and click-free 35 ms fade-outs.
-   - Stops player-dismissed dialogue lines (`op=92` wait-for-key) immediately when the box closes, while allowing non-interactive auto-closing cutscene lines to finish naturally.
-   - Adds **Voice Mod (SH1)** (`On`/`Off`) and **Voice Mod Volume** (`25%`–`150%`) to **F1 → Settings → Audio** (persisted in `games\sh1\keys.ini`).
-   - After any Nocturne Quick Update that overwrites `nfg_ps2.exe`, double-click **`Reapply SH1 Voice Mod.cmd`** to re-patch and rebuild automatically.
-2. **88-Voice 1913 Shadow Hearts Cast Roster** (`config/cast.json`):
-   - **6 Playable Characters** (`Yuri Hyuga`, `Alice Elliot`, `Li Zhuzhen`, `Margarete G. Zelle`, `Keith Valentine`, `Halley Brancket`) and **2 Key Villains/NPCs** (`Roger Bacon`, `Albert Simon`) following `config/main_characters.json` verbatim.
-   - **51 Distinct Named NPCs & Villains** (no narrator).
-   - **29 Distinct 1913 Regional & Role NPC Archetypes** across Manchuria/China, Imperial Japan, London, Continental Europe, and Calios Asylum.
-3. **Exact `shscript1.03` Bytecode Extractor & Mastering Pipeline**:
-   - `src/sh1_spec.py`: Parses `PKFINFO.TBL` (Radix-40 filenames), all 450 `.MPS` archives in `MPS.PKB`, and `COMMON/EBATTLE.K2S`.
-   - `src/cast_director.py`: 2-pass chronological Script Bible + full-scene conversational direction.
-   - `src/batch_tts.py`: Gemini Batch API synthesis (50% cost, bypasses synchronous RPD limits) with `line_cache.json`.
-   - `src/master_audio.py`: FFmpeg silence trimming, clamped loudness normalization, and `-1.5 dBFS` peak limiting.
-   - `src/package_release.py`: Builds a self-contained backup/release archive in `dist/`.
+- **AI Voice Mod (v1.1)**: **88 distinct voices** (8 custom Voice Design main cast personas + 80 period-appropriate NPCs), **10,469 active lines / 5,959 mastered MP3s** across the entire script including mid-battle boss lines (`EBATTLE.K2S`).
+- **HD Textures (`SH1_HD_Pack`)**: 1,615 4× `world_3d` textures (`realesrgan-x4plus`) + 1,036 `ui_2d` textures (60/40 `x4plus`/`x4plus-anime` blend for menus/portraits, 100% `x4plus-anime` for dialogue text) + 4× extracted `FONT_18` / `FONT_24` font atlases from `COMMON.PKB`.
+- **Seamless 2× Field Backgrounds (`SH1_HD_BG`)**: All **450 / 450 `MPS.PKB` maps** (~704,357 unique tiles) stitched into full room paintings before upscaling so there are zero grid seams or halos.
+- **2× HD FMV Cutscenes (`SH1_HD_FMV`)**: All **18 / 18** FMV cutscenes upscaled locally with Real-ESRGAN (split into Part 1 & Part 2 to fit under GitHub's 2 GiB release asset limit).
+- **Standalone Launcher, Installer & Uninstaller**: Custom 1913 gothic occult `.ico` and sidebar art, live `keys.ini` toggles, `SH1_VOICE_LOG=1` debug toggle, and built-in GitHub Releases auto-updater.
 
-## Installing from a Backup Archive
+---
 
-1. Copy `mods/voices/` into `<Nocturne>\games\sh1\mods\voices\`.
-2. Run `Reapply SH1 Voice Mod.cmd` (or `python src\reapply_engine_mod.py`) to patch & build `<Nocturne>\engine\nfg_ps2.exe`.
-3. Launch Shadow Hearts and configure **F1 → Settings → Audio → Voice Mod (SH1)**.
+## Quick Install (3 Steps)
 
-## Rebuilding / Updating the Pack
+1. Download **`ShadowHearts_Setup.exe`** from the [Latest Release](https://github.com/angelicrequiem/Shadow-Hearts/releases/latest).
+2. Run **`ShadowHearts_Setup.exe`**, choose your portable install folder (default `C:\Games\Shadow Hearts`), and select your own `Shadow Hearts (USA)` PS2 ISO/CHD.
+3. Check the packs you want and click **INSTALL**. Setup downloads & extracts everything automatically, configures `keys.ini`, installs `ShadowHearts_Launcher.exe` + `ShadowHearts_Uninstall.exe`, and creates a Desktop shortcut.
 
-```powershell
-$PY = "C:\Users\angel\.gemini\antigravity\scratch\opencross-voice-pack\.venv\Scripts\python.exe"
+The install is **100% portable** — zero registry entries and nothing written to `AppData` or `Program Files`.
 
-# Run automated unit, gender-parity, no-narrator, and speaker-mapping tests
-& $PY tests\test_pipeline.py
+---
 
-# Regenerate only changed lines via Batch API (hybrid = custom Voice Design for 8 main cast + prebuilt NPCs), master, install, and verify
-& $PY src\batch_tts.py run --slice full_game --model gemini-3.8-flash-tts --voice-mode hybrid --poll-sec 15
-& $PY src\master_audio.py --slice full_game --workers 12 --install
-& $PY src\build_pack.py verify --slice full_game
+## Release Assets
 
-# Audition custom Voice Design previews for the 8 main characters (output: build\previews\)
-& $PY src\build_pack.py audition --cast main
+| Asset | Size | Description |
+|---|---|---|
+| `ShadowHearts_Setup.exe` | ~498 KB | Standalone installer with live download progress |
+| `ShadowHearts_Launcher.exe` | ~499 KB | Launcher with live pack toggles & auto-updater |
+| `ShadowHearts_Uninstall.exe` | ~489 KB | Uninstaller (always preserves saves & memory cards) |
+| `ShadowHearts-Core.zip` | ~27 MiB | `nfg_ps2.exe`, `nfg_texconv.exe`, 6 runtime DLLs & `games/sh1/game.dll` |
+| `Shadow-Hearts-SH1-AI-Voice-Mod-v1.1-CustomMainCast.zip` | ~411 MiB | Full AI Voice Mod (88 voices, 5,959 mastered MP3s) |
+| `ShadowHearts-HD-Textures-UI2D.zip` | ~561 MiB | Menus, portraits & dialogue text |
+| `ShadowHearts-HD-Textures-World3D.zip` | ~1.68 GiB | 3D world, character & monster textures |
+| `ShadowHearts-HD-Backgrounds-2x.zip` | ~1.08 GiB | Seamless 2× field backgrounds (all 450 maps) |
+| `ShadowHearts-HD-FMVs-Part1.zip` | ~1.20 GiB | 2× HD FMV cutscenes (6 largest) |
+| `ShadowHearts-HD-FMVs-Part2.zip` | ~858 MiB | 2× HD FMV cutscenes (remaining 12) |
 
-# Create self-contained release/backup zip in dist\
-& $PY src\package_release.py
-```
+---
 
-## Debugging In-Game
+## Troubleshooting
 
-Set `SH1_VOICE_LOG=1` before launching Shadow Hearts to log every triggered `(map, speaker, normalized_text)` lookup to `games\sh1\mods\sh1_voice.log`:
+- **`nfg_ps2.exe - System Error` / missing DLLs**: Make sure you have the latest `ShadowHearts-Core.zip` and `ShadowHearts_Launcher.exe` (all 6 required DLLs are bundled in `engine\`).
+- **`missing compiled game module games\sh1\game.dll`**: Re-download the updated `ShadowHearts-Core.zip` which includes `games/sh1/game.dll`.
+- **Slow first boot with `SH1_HD_BG`**: Nocturne scans the ~704K tile PNGs on startup. You can toggle `HD Field Backgrounds` off anytime in the launcher without touching other packs.
+- **Voice debugging**: Check **Enable `SH1_VOICE_LOG=1` debug logging** in the launcher to log speaker/line lookups.
 
-```powershell
-$env:SH1_VOICE_LOG = "1"
-& "C:\Recomp Library\shadow-hearts-nocturne\Shadow Hearts Nocturne.exe"
-```
+---
+
+## Credits
+
+- **Nocturne runtime**: [NfgOdin/Shadow-Hearts-Nocturne](https://github.com/NfgOdin/Shadow-Hearts-Nocturne)
+- **Shadow Hearts** (2001) © Sacnoth / Aruze / Midway
