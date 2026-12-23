@@ -356,21 +356,29 @@ namespace ShadowHeartsTools
         private void LaunchGame()
         {
             SaveKeysIni();
-            string exe = Path.Combine(NocturneDir, "engine", "nfg_ps2.exe");
-            if (!File.Exists(exe))
+            string nocturneExe = Path.Combine(NocturneDir, "Shadow Hearts Nocturne.exe");
+            string engineDir = Path.Combine(NocturneDir, "engine");
+            string nfgExe = Path.Combine(engineDir, "nfg_ps2.exe");
+
+            if (!File.Exists(nocturneExe) && !File.Exists(nfgExe))
             {
-                MessageBox.Show("Could not find:\n" + exe, "Nocturne Not Found", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageBox.Show("Could not find:\n" + nfgExe, "Nocturne Not Found", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             try
             {
+                string fileName = File.Exists(nocturneExe) ? nocturneExe : nfgExe;
+                string args = File.Exists(nocturneExe) ? "--play sh1" : "--game sh1";
+
                 var psi = new ProcessStartInfo
                 {
-                    FileName = exe,
-                    Arguments = "--game sh1",
+                    FileName = fileName,
+                    Arguments = args,
                     WorkingDirectory = NocturneDir,
                     UseShellExecute = false
                 };
+                string curPath = psi.EnvironmentVariables["PATH"] ?? "";
+                psi.EnvironmentVariables["PATH"] = NocturneDir + ";" + engineDir + ";" + curPath;
                 if (_chkVoiceLog.IsChecked == true)
                 {
                     psi.EnvironmentVariables["SH1_VOICE_LOG"] = "1";

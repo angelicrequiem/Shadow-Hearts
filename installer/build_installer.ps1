@@ -47,5 +47,6 @@ function Build-App($Name, $SrcFile, $OutName) {
     Write-Host "Built: $OutExe ($kb KB)" -ForegroundColor Green
 }
 
-Build-App "Launcher" (Join-Path $Here "ShadowHeartsLauncher.cs") "ShadowHearts_Launcher.exe"
-Build-App "Setup"    (Join-Path $Here "ShadowHeartsSetup.cs")    "ShadowHearts_Setup.exe"
+Build-App "Launcher"  (Join-Path $Here "ShadowHeartsLauncher.cs")  "ShadowHearts_Launcher.exe"
+Build-App "Setup"     (Join-Path $Here "ShadowHeartsSetup.cs")     "ShadowHearts_Setup.exe"
+Build-App "Uninstall" (Join-Path $Here "ShadowHeartsUninstall.cs") "ShadowHearts_Uninstall.exe"
