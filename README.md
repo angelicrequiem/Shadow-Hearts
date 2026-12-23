@@ -9,7 +9,7 @@ A **portable, standalone** enhancement suite for **Shadow Hearts (2001, PS2, SLU
 ## What's Included
 
 - **AI Voice Mod (v1.1)**: **88 distinct voices** (8 custom Voice Design main cast personas + 80 period-appropriate NPCs), **10,469 active lines / 5,959 mastered MP3s** across the entire script including mid-battle boss lines (`EBATTLE.K2S`).
-- **HD Textures (`SH1_HD_Pack`)**: 1,615 4× `world_3d` textures (`realesrgan-x4plus`) + 1,036 `ui_2d` textures (60/40 `x4plus`/`x4plus-anime` blend for menus/portraits, 100% `x4plus-anime` for dialogue text) + 4× extracted `FONT_18` / `FONT_24` font atlases from `COMMON.PKB`.
+- **HD Textures (`SH1_HD_Pack`)**: 1,615 4× `world_3d` textures (`realesrgan-x4plus`) + 1,036 `ui_2d` textures (60/40 `x4plus`/`x4plus-anime` blend for menus/portraits, 100% `x4plus-anime` for dialogue text) + built-in **HD Crisp-AA (`sharp_2d = hd_crisp`)** GPU shader for razor-sharp diagonal-aware text across *every* dialogue line on first view + 4× extracted `FONT_18` / `FONT_24` font atlases from `COMMON.PKB`.
 - **Seamless 2× Field Backgrounds (`SH1_HD_BG`)**: All **450 / 450 `MPS.PKB` maps** (~704,357 unique tiles) stitched into full room paintings before upscaling so there are zero grid seams or halos.
 - **2× HD FMV Cutscenes (`SH1_HD_FMV`)**: All **18 / 18** FMV cutscenes upscaled locally with Real-ESRGAN (split into Part 1 & Part 2 to fit under GitHub's 2 GiB release asset limit).
 - **Standalone Launcher, Installer & Uninstaller**: Custom 1913 gothic occult `.ico` and sidebar art, live `keys.ini` toggles, `SH1_VOICE_LOG=1` debug toggle, and built-in GitHub Releases auto-updater.

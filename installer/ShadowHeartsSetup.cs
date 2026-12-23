@@ -364,7 +364,7 @@ namespace ShadowHeartsTools
                     UpdateIniToken(lines, "video_packs", "SH1_HD_FMV", doFmv);
                     SetIniValue(lines, "hd_textures", (doTex || doBg) ? "on" : "off");
                     SetIniValue(lines, "hd_fmv", doFmv ? "on" : "off");
-                    SetIniDefault(lines, "sharp_2d", "sharpest");
+                    SetIniValue(lines, "sharp_2d", "hd_crisp");
                     SetIniDefault(lines, "cas_sharpen", "35");
                     SetIniDefault(lines, "anisotropy", "16");
                     File.WriteAllLines(keysIni, lines);
